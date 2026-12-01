@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-50 text-slate-900">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Boudekak — Portfolio BTS SIO SISR</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            ft: {
+              red: '#E8001C',
+              orange: '#F5A623',
+              blue: '#00AEEF',
+              green: '#00A550',
+              purple: '#9B2D86'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Smooth modern page transition */
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+      animation: pageReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Status pulse indicator */
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Subtle continuous ticker */
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .ticker-wrap {
+      animation: ticker 38s linear infinite;
+    }
+    .ticker-wrap:hover {
+      animation-play-state: paused;
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0284c7;
+    }
+
+    /* Official Print Layout for E5 Synthesis Table */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 9pt !important;
+      }
+      header, footer, .ticker-container, .no-print, #section-header-bar {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .tab-pane {
+        display: none !important;
+      }
+      #tab-synthese {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      #synthese-official-sheet {
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 10px !important;
+      }
+      table.official-e5-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse !important;
+      }
+      table.official-e5-table th,
+      table.official-e5-table td {
+        border: 1px solid #334155 !important;
+        padding: 4px 5px !important;
+        font-size: 7.5pt !important;
+        line-height: 1.25 !important;
+      }
+      .print-bg-slate {
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-bg-dark {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- HEADER & RIGHT-ALIGNED NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo (Far Left) -->
+      <div class="flex items-center gap-3 cursor-pointer flex-shrink-0" onclick="switchTab('accueil')">
+        <div class="flex items-center bg-slate-900 rounded-xl px-3 py-1.5 shadow-sm hover:opacity-95 transition-opacity">
+          <span class="font-extrabold text-white text-base tracking-tight">france</span>
+          <div class="w-2.5 h-2.5 rounded-full bg-ft-red mx-1.5"></div>
+          <span class="font-bold text-ft-orange text-sm">.t</span>
+          <span class="font-bold text-ft-blue text-sm">v</span>
+        </div>
+        <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+        <div class="hidden sm:flex flex-col">
+          <span class="text-sm font-bold text-slate-900 leading-tight">Alan Boudekak</span>
+          <span class="text-[11px] font-mono text-slate-500">BTS SIO SISR</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Links (Aligned Far Right via ml-auto) -->
+      <nav id="nav-container" class="hidden lg:flex items-center justify-end ml-auto space-x-1">
+        <!-- Populated dynamically by JS -->
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button onclick="toggleMobileMenu()" aria-label="Ouvrir le menu" class="lg:hidden ml-auto p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-200 transition-colors">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </header>
+
+  <!-- LIVE TICKER BANNER -->
+  <div class="ticker-container bg-white border-b border-slate-200 overflow-hidden py-2 text-xs font-mono text-slate-600">
+    <div class="flex whitespace-nowrap ticker-wrap">
+      <div class="flex items-center space-x-8 px-4">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">France Télévisions</strong> : Support MOA SIG</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">ERP</strong> : Ariane Cloud (Oracle)</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">École</strong> : BTS SIO SISR (H3 Hitema Paris)</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Volume Tickets</strong> : +800 traités en 1 an</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">ITSM</strong> : AlixNow &amp; SAP Concur</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Certifications</strong> : CCNA &amp; LPIC-1</span>
+      </div>
+      <div class="flex items-center space-x-8 px-4">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">France Télévisions</strong> : Support MOA SIG</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">ERP</strong> : Ariane Cloud (Oracle)</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">École</strong> : BTS SIO SISR (H3 Hitema Paris)</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Volume Tickets</strong> : +800 traités en 1 an</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">ITSM</strong> : AlixNow &amp; SAP Concur</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Certifications</strong> : CCNA &amp; LPIC-1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    
+    <!-- Section Title Header -->
+    <div id="section-header-bar" class="mb-8 pb-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <h1 id="section-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Accueil
+        </h1>
+        <p id="section-desc" class="text-slate-600 mt-1.5 max-w-3xl text-sm sm:text-base">
+          Présentation générale, coordonnées et missions en apprentissage chez France Télévisions.
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-medium shadow-sm self-start sm:self-auto">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+        <span>Apprenti Support MOA SIG</span>
+      </div>
+    </div>
+
+    <!-- DYNAMIC PAGES WRAPPER -->
+    <div id="pages-wrapper">
+
+      <!-- ========================================== -->
+      <!-- 1. ACCUEIL -->
+      <!-- ========================================== -->
+      <div id="tab-accueil" class="tab-pane active space-y-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Hero Info -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+              En apprentissage • BTS SIO SISR • 2025 – 2027
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">
+                Alan <span class="text-brand-600">Boudekak</span>
+              </h2>
+              <p class="text-lg font-mono font-bold text-slate-700">Spécialiste Support Applicatif &amp; Infrastructure SISR</p>
+            </div>
+
+            <p class="text-slate-600 text-base leading-relaxed">
+              Étudiant en BTS SIO option SISR à H3 Hitema Paris, actuellement en apprentissage au sein de la <strong class="text-slate-900">Direction MOA SIG de France Télévisions</strong>. Je suis en charge du support applicatif de niveau 1 et 2, de la gestion centralisée des identités et accès (IAM) ainsi que de la résolution des incidents techniques complexes sur les systèmes critiques de gestion financière du Groupe.
+            </p>
+
+            <!-- Quick Contact Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <a href="tel:0665175959" class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm shadow-sm transition-all">
+                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="phone" class="w-4 h-4"></i></div>
+                <span class="font-medium">06 65 17 59 59</span>
+              </a>
+              <a href="mailto:alanboudekak@gmail.com" class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm shadow-sm transition-all">
+                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="mail" class="w-4 h-4"></i></div>
+                <span class="truncate font-medium">alanboudekak@gmail.com</span>
+              </a>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3 text-slate-700 text-sm shadow-sm">
+                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+                <span class="font-medium">Île-de-France • Permis B</span>
+              </div>
+              <a href="https://linkedin.com/in/alan-boudekak" target="_blank" rel="noopener noreferrer" class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm shadow-sm transition-all">
+                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="linkedin" class="w-4 h-4"></i></div>
+                <span class="truncate font-medium">in/alan-boudekak</span>
+              </a>
+            </div>
+
+            <!-- Languages -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm">
+                Français : <strong class="text-slate-900">Natif</strong>
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm">
+                Anglais : <strong class="text-slate-900">Niveau B1</strong>
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm">
+                Espagnol : <strong class="text-slate-900">Niveau A2</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- France TV Role Card & Current Training Box -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white p-6 rounded-2xl border-l-4 border-l-ft-red border border-slate-200 shadow-sm relative overflow-hidden">
+              <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-ft-red"></div>
+                  <div class="w-3 h-3 rounded-full bg-ft-orange"></div>
+                  <div class="w-3 h-3 rounded-full bg-ft-blue"></div>
+                </div>
+                <span class="text-xs font-mono font-bold text-slate-500">MOA SIG - SI Finance</span>
+              </div>
+
+              <div class="py-5 text-center space-y-3">
+                <div class="inline-flex items-center bg-slate-900 rounded-xl px-4 py-2 shadow-sm">
+                  <span class="font-black text-white text-2xl tracking-tighter">france</span>
+                  <div class="w-3 h-3 rounded-full bg-ft-red mx-1.5"></div>
+                  <span class="font-extrabold text-ft-orange text-xl">.t</span>
+                  <span class="font-extrabold text-ft-blue text-xl">v</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Apprenti Support MOA SIG</h3>
+                <p class="text-xs text-slate-500">Direction des Systèmes d'Information de Gestion</p>
+              </div>
+
+              <div class="space-y-2 text-xs text-slate-600 pt-3 border-t border-slate-100">
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-800"></i> Période</span>
+                  <span class="font-bold text-slate-900">Sept. 2025 – Août 2027</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="building" class="w-3.5 h-3.5 text-slate-800"></i> Secteur</span>
+                  <span class="font-bold text-slate-900">Audiovisuel Public</span>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="repeat" class="w-3.5 h-3.5 text-slate-800"></i> Rythme</span>
+                  <span class="font-bold text-brand-600">3j Entreprise / 2j École</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border-l-4 border-l-brand-500 border border-slate-200 shadow-sm space-y-2">
+              <span class="text-[10px] font-mono tracking-wider uppercase text-brand-700 font-bold block">FORMATION EN COURS</span>
+              <h4 class="text-sm font-bold text-slate-900">BTS SIO option SISR</h4>
+              <p class="text-xs text-slate-500">H3 Hitema, Paris (2025 - 2027)</p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Solutions d'Infrastructure, Systèmes et Réseaux. Unités U5 (Support &amp; Services), U6 (Administration Réseau), U7 (Cybersécurité).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Bar (+800 tickets in 1 year) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+            <div class="text-4xl font-black text-slate-900 font-mono">+800</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Tickets &amp; Incidents traités en 1 an</div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+            <div class="text-4xl font-black text-emerald-600 font-mono">4</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Applications Finance gérées</div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+            <div class="text-4xl font-black text-brand-600 font-mono">&lt; 24h</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Délai moyen de résolution SLA</div>
+          </div>
+        </div>
+
+        <!-- France TV Channels Showcase -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="tv" class="w-4 h-4 text-ft-red"></i> L'Univers des chaînes du Groupe France Télévisions
+              </h3>
+              <p class="text-xs text-slate-500">Périmètre opérationnel de nos services de support informatique</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center space-y-1.5 border-t-4 border-t-ft-red">
+              <div class="w-9 h-9 rounded-full bg-ft-red/10 text-ft-red font-black text-xs flex items-center justify-center mx-auto">F2</div>
+              <div class="text-xs font-bold text-slate-900">France 2</div>
+              <div class="text-[10px] text-slate-500">Nationale</div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center space-y-1.5 border-t-4 border-t-ft-blue">
+              <div class="w-9 h-9 rounded-full bg-ft-blue/10 text-ft-blue font-black text-xs flex items-center justify-center mx-auto">F3</div>
+              <div class="text-xs font-bold text-slate-900">France 3</div>
+              <div class="text-[10px] text-slate-500">Régionale</div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center space-y-1.5 border-t-4 border-t-ft-purple">
+              <div class="w-9 h-9 rounded-full bg-ft-purple/10 text-ft-purple font-black text-xs flex items-center justify-center mx-auto">F4</div>
+              <div class="text-xs font-bold text-slate-900">France 4</div>
+              <div class="text-[10px] text-slate-500">Jeunesse</div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center space-y-1.5 border-t-4 border-t-ft-green">
+              <div class="w-9 h-9 rounded-full bg-ft-green/10 text-ft-green font-black text-xs flex items-center justify-center mx-auto">F5</div>
+              <div class="text-xs font-bold text-slate-900">France 5</div>
+              <div class="text-[10px] text-slate-500">Culture &amp; Découverte</div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center space-y-1.5 border-t-4 border-t-ft-orange">
+              <div class="w-9 h-9 rounded-full bg-ft-orange/10 text-ft-orange font-black text-xs flex items-center justify-center mx-auto">FI</div>
+              <div class="text-xs font-bold text-slate-900">France Info</div>
+              <div class="text-[10px] text-slate-500">Information 24h/24</div>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center space-y-1.5 border-t-4 border-t-brand-600">
+              <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-black text-xs flex items-center justify-center mx-auto">OM</div>
+              <div class="text-xs font-bold text-slate-900">Outre-mer</div>
+              <div class="text-[10px] text-slate-500">La 1ère</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 2. EXPÉRIENCE -->
+      <!-- ========================================== -->
+      <div id="tab-experience" class="tab-pane space-y-4">
+        
+        <!-- Exp 1: France Télévisions -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div onclick="toggleAccordion('exp-1')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="w-3 h-3 rounded-full bg-emerald-500 pulse-dot flex-shrink-0"></span>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">France Télévisions</h3>
+                <p class="text-xs font-mono font-bold text-brand-600">Apprentissage — Support MOA SIG</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right hidden sm:block">
+                <div class="text-xs font-bold text-slate-900">Sept. 2025 – Août 2027</div>
+                <div class="text-[11px] text-slate-500">Paris (75)</div>
+              </div>
+              <i id="icon-exp-1" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform" style="transform: rotate(180deg);"></i>
+            </div>
+          </div>
+          <div id="exp-1" class="px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-ft-red text-white text-[10px] font-bold">Poste Actuel</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Ariane Cloud (Oracle ERP)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">SAP Concur</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">AlixNow (+800 tickets)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Cegedim</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span>Support utilisateur de niveau 1 et 2 sur les logiciels Ariane Cloud (Oracle ERP Cloud) et SAP Concur.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span>Création, modification et fermeture des comptes collaborateurs (IAM) sur les applications financières métier.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span>Qualification, résolution et suivi de plus de 800 tickets d'incidents via l'outil d'ITSM AlixNow pour assurer la continuité de service.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span>Rédaction de documentations techniques et de guides utilisateurs facilitant l'adoption des outils.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span>Traitement des factures dissociées et assistance sur les notes de frais et ordres de mission dans Concur.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exp 2: Chanel -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div onclick="toggleAccordion('exp-2')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Chanel</h3>
+                <p class="text-xs text-slate-500 font-medium">Hôte d'accueil</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right hidden sm:block">
+                <div class="text-xs font-bold text-slate-900">Févr. – Août 2024</div>
+                <div class="text-[11px] text-slate-500">Paris (75)</div>
+              </div>
+              <i id="icon-exp-2" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+            </div>
+          </div>
+          <div id="exp-2" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Accueil VIP</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Rigueur</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Relation Client Luxe</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5"></i> <span>Accueil et prise en charge exigeante de la clientèle, organisation des rendez-vous VIP.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5"></i> <span>Service client personnalisé dans le respect strict des standards d'excellence d'une Maison de prestige.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exp 3: Yachts de Paris -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div onclick="toggleAccordion('exp-3')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Intérim Yachts De Paris – Ouest</h3>
+                <p class="text-xs text-slate-500 font-medium">Serveur en événementiel</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right hidden sm:block">
+                <div class="text-xs font-bold text-slate-900">Oct. – Déc. 2023</div>
+                <div class="text-[11px] text-slate-500">Paris (75)</div>
+              </div>
+              <i id="icon-exp-3" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+            </div>
+          </div>
+          <div id="exp-3" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Événementiel</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Travail d'équipe</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5"></i> <span>Mise en place de salons de réception et coordination du service haut de gamme lors d'événements privés.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exp 4: Amazon -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div onclick="toggleAccordion('exp-4')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Amazon</h3>
+                <p class="text-xs text-slate-500 font-medium">Préparateur de commande (CDD)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right hidden sm:block">
+                <div class="text-xs font-bold text-slate-900">Juin – Août 2023</div>
+                <div class="text-[11px] text-slate-500">Brétigny-sur-Orge (91)</div>
+              </div>
+              <i id="icon-exp-4" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+            </div>
+          </div>
+          <div id="exp-4" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Logistique</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Gestion des stocks</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Cadence</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5"></i> <span>Réception, vérification, picking et conditionnement des marchandises en entrepôt automatisé.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exp 5: La Poste -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div onclick="toggleAccordion('exp-5')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">La Poste</h3>
+                <p class="text-xs text-slate-500 font-medium">Chargé de clientèle</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right hidden sm:block">
+                <div class="text-xs font-bold text-slate-900">Oct. 2021 – Sept. 2022</div>
+                <div class="text-[11px] text-slate-500">Ivry-sur-Seine (94)</div>
+              </div>
+              <i id="icon-exp-5" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+            </div>
+          </div>
+          <div id="exp-5" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Banque &amp; Téléphonie</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Conseil Clientèle</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5"></i> <span>Réalisation d'opérations bancaires et courriers, conseil et apporteur d'affaires sur les gammes du groupe.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 3. ENTREPRISE (REORGANIZED & STRUCTURED) -->
+      <!-- ========================================== -->
+      <div id="tab-entreprise" class="tab-pane space-y-8">
+        
+        <!-- Structured Overview Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between flex-wrap gap-3">
+                <div class="inline-flex items-center bg-slate-900 rounded-xl px-4 py-2 shadow-sm">
+                  <span class="font-black text-white text-xl tracking-tighter">france</span>
+                  <div class="w-2.5 h-2.5 rounded-full bg-ft-red mx-1.5"></div>
+                  <span class="font-extrabold text-ft-orange text-lg">.t</span>
+                  <span class="font-extrabold text-ft-blue text-lg">v</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-xs font-bold">
+                  Audiovisuel Public • Siège Paris 15e
+                </span>
+              </div>
+
+              <h2 class="text-2xl font-extrabold text-slate-900">Direction des Systèmes d'Information de Gestion (MOA SIG)</h2>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Premier groupe audiovisuel public français, France Télévisions fédère plusieurs chaînes nationales, régionales et ultramarines ainsi qu'une offre numérique de premier plan. Au sein de la <strong class="text-slate-900">MOA SIG</strong>, j'assure le lien opérationnel entre les métiers financiers/RH et la technique pour garantir la disponibilité, la sécurité des accès et la conformité des outils de gestion du Groupe.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-center">
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="text-lg font-black text-slate-900 block">~9 000</span>
+                <span class="text-[11px] text-slate-500">Collaborateurs</span>
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="text-lg font-black text-brand-600 block">N1 / N2</span>
+                <span class="text-[11px] text-slate-500">Support Applicatif</span>
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="text-lg font-black text-emerald-600 block">+800</span>
+                <span class="text-[11px] text-slate-500">Tickets / 1 an</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organization Context Card -->
+          <div class="lg:col-span-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded inline-block">
+                MON POSITIONNEMENT
+              </span>
+              <h3 class="text-lg font-bold text-slate-900">Pôle Support &amp; Habilitations SI Finance</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Intégré à l'équipe MOA SIG, j'interviens quotidiennement sur l'ensemble du cycle de vie des comptes applicatifs, la résolution d'incidents bloquants et la fiabilisation des flux comptables.
+              </p>
+            </div>
+
+            <div class="space-y-2.5 text-xs pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Contrat</span>
+                <strong class="text-slate-900">Apprentissage (2 ans)</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Outil ITSM</span>
+                <strong class="text-slate-900">AlixNow</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Engagement SLA</span>
+                <strong class="text-emerald-600">Résolution &lt; 24h</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Mission Pillars -->
+        <div class="space-y-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-brand-600"></i> Trois Pôles d'Intervention au Quotidien
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-t-brand-600 shadow-sm space-y-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">1. Gestion des Comptes &amp; Droits (IAM)</h4>
+              <ul class="space-y-2 text-xs text-slate-600">
+                <li>• Création, mise à jour et clôture des accès sur Ariane Cloud, SAP Concur et Cegedim.</li>
+                <li>• Ajustement des habilitations selon les mouvements RH (entrées, mobilités, sorties).</li>
+                <li>• Audit et contrôle de cohérence des profils métiers inter-applications.</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-600 shadow-sm space-y-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="receipt" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">2. Opérations Finance &amp; Comptabilité</h4>
+              <ul class="space-y-2 text-xs text-slate-600">
+                <li>• Traitement des factures dissociées et déblocage des ordres de mission dans SAP Concur.</li>
+                <li>• Contribution opérationnelle aux clôtures comptables mensuelles sur Ariane Cloud.</li>
+                <li>• Saisie sécurisée et vérification des coordonnées bancaires (RIB) fournisseurs/salariés.</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-t-purple-600 shadow-sm space-y-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                <i data-lucide="headphones" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">3. Support Applicatif &amp; Ticketing ITSM</h4>
+              <ul class="space-y-2 text-xs text-slate-600">
+                <li>• Traitement de plus de 800 tickets d'incidents et demandes via AlixNow.</li>
+                <li>• Diagnostic fonctionnel/technique de niveau 1 et 2 sur le parc applicatif Finance.</li>
+                <li>• Rédaction de modes opératoires et fiches réflexes pour les utilisateurs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive App Switcher Widget -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+          <div class="space-y-1">
+            <h3 class="text-base font-bold text-slate-900">Environnement Applicatif &amp; Outils Métiers</h3>
+            <p class="text-xs text-slate-500">Sélectionnez une solution pour consulter mes actions techniques associées</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="tool-btn-ariane" onclick="switchTool('ariane')" class="tool-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm border border-slate-900 flex items-center gap-2 transition-all">
+              <i data-lucide="database" class="w-4 h-4"></i> Ariane Cloud
+            </button>
+            <button id="tool-btn-concur" onclick="switchTool('concur')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+              <i data-lucide="credit-card" class="w-4 h-4"></i> SAP Concur
+            </button>
+            <button id="tool-btn-cegedim" onclick="switchTool('cegedim')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+              <i data-lucide="users" class="w-4 h-4"></i> Cegedim
+            </button>
+            <button id="tool-btn-excel" onclick="switchTool('excel')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Excel &amp; TinyTask
+            </button>
+            <button id="tool-btn-alix" onclick="switchTool('alix')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+              <i data-lucide="life-buoy" class="w-4 h-4"></i> AlixNow
+            </button>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <div id="tool-panel-ariane" class="tool-panel space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-slate-900">Ariane Cloud (Oracle ERP Cloud)</h4>
+                <span class="text-[10px] font-mono bg-sky-100 text-sky-800 px-2.5 py-1 rounded font-bold">ERP Finance &amp; RH</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Cœur de la gestion comptable, achats et budgétaire de France Télévisions.</p>
+              <ul class="text-xs text-slate-700 space-y-1.5 pt-1">
+                <li>• Administration des comptes et rôles d'habilitation des collaborateurs.</li>
+                <li>• Assistance opérationnelle et déblocage d'opérations lors des clôtures comptables mensuelles.</li>
+                <li>• Création et mise à jour des coordonnées bancaires (RIB) fournisseurs et internes.</li>
+              </ul>
+            </div>
+
+            <div id="tool-panel-concur" class="tool-panel hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-slate-900">SAP Concur</h4>
+                <span class="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded font-bold">SaaS Notes de frais &amp; Voyages</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Plateforme cloud de gestion des déplacements professionnels, ordres de mission et remboursements de frais.</p>
+              <ul class="text-xs text-slate-700 space-y-1.5 pt-1">
+                <li>• Traitement des factures dissociées et régularisation des circuits de validation.</li>
+                <li>• Support utilisateur de proximité sur les ordres de mission et notes de frais.</li>
+              </ul>
+            </div>
+
+            <div id="tool-panel-cegedim" class="tool-panel hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-slate-900">Cegedim</h4>
+                <span class="text-[10px] font-mono bg-purple-100 text-purple-800 px-2.5 py-1 rounded font-bold">Gestion RH &amp; Paie</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Référentiel des mouvements de personnel et données administratives RH.</p>
+              <ul class="text-xs text-slate-700 space-y-1.5 pt-1">
+                <li>• Vérification de la synchronisation des données utilisateurs entre Cegedim et l'ERP Ariane Cloud.</li>
+              </ul>
+            </div>
+
+            <div id="tool-panel-excel" class="tool-panel hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-slate-900">Microsoft Excel &amp; TinyTask</h4>
+                <span class="text-[10px] font-mono bg-amber-100 text-amber-800 px-2.5 py-1 rounded font-bold">Automatisation &amp; Traitement</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Outils d'analyse de fichiers volumineux et d'automatisation de tâches répétitives.</p>
+              <ul class="text-xs text-slate-700 space-y-1.5 pt-1">
+                <li>• Développement de séquences macro (TinyTask) et scripts Excel pour automatiser les traitements de masse.</li>
+              </ul>
+            </div>
+
+            <div id="tool-panel-alix" class="tool-panel hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-slate-900">AlixNow</h4>
+                <span class="text-[10px] font-mono bg-slate-200 text-slate-800 px-2.5 py-1 rounded font-bold">ITSM &amp; Ticketing</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Plateforme ITSM de gestion des incidents et demandes de services de France Télévisions.</p>
+              <ul class="text-xs text-slate-700 space-y-1.5 pt-1">
+                <li>• Qualification, suivi et résolution de plus de 800 tickets en 1 an avec respect du SLA &lt; 24h.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 4. ÉCOLE (H3 HITEMA + CURSUS EN DESSOUS) -->
+      <!-- ========================================== -->
+      <div id="tab-ecole" class="tab-pane space-y-8">
+        
+        <!-- Featured Current School Card: H3 Hitema Paris -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 border-l-4 border-l-brand-600 shadow-sm space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-50 text-brand-700 font-mono text-xs font-bold">
+                FORMATION ACTUELLE • 2025 – 2027
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">H3 Hitema — Paris</h2>
+              <p class="text-sm font-bold text-brand-600">BTS Services Informatiques aux Organisations — Option SISR</p>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                L'option <strong>SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</strong> forme des spécialistes capables de concevoir, déployer, administrer et sécuriser les infrastructures réseaux et serveurs d'une organisation, tout en assurant le maintien en condition opérationnelle et le support aux utilisateurs.
+              </p>
+            </div>
+
+            <!-- Alternance Rhythm Cards -->
+            <div class="flex items-center gap-4 self-start lg:self-center">
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center min-w-[125px]">
+                <span class="text-3xl font-black text-brand-600 font-mono block">3j</span>
+                <span class="text-xs font-bold text-slate-900 block mt-0.5">Entreprise</span>
+                <span class="text-[10px] text-slate-500">Lun • Mar • Mer</span>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center min-w-[125px]">
+                <span class="text-3xl font-black text-emerald-600 font-mono block">2j</span>
+                <span class="text-xs font-bold text-slate-900 block mt-0.5">École</span>
+                <span class="text-[10px] text-slate-500">Jeu • Ven</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SISR Modules & Practical Works -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Enseignements &amp; Travaux Pratiques SISR</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">U6 • RÉSEAU CISCO</span>
+                <h4 class="text-sm font-bold text-slate-900">Routing &amp; Switching</h4>
+                <p class="text-xs text-slate-600">Configuration de VLANs, routage inter-VLAN, OSPF, STP et segmentation VLSM sous Cisco Packet Tracer.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">U5 • SYSTÈME WINDOWS</span>
+                <h4 class="text-sm font-bold text-slate-900">Windows Server &amp; Active Directory</h4>
+                <p class="text-xs text-slate-600">Déploiement de contrôleurs de domaine AD DS, stratégies de groupe (GPO), services DNS et DHCP.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">U7 • CYBERSÉCURITÉ</span>
+                <h4 class="text-sm font-bold text-slate-900">Pare-feu &amp; DMZ (pfSense)</h4>
+                <p class="text-xs text-slate-600">Filtrage de paquets, isolation de serveurs en zone DMZ, tunnels VPN IPSec/OpenVPN et règles ANSSI.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">U5 • SUPPORT &amp; ITSM</span>
+                <h4 class="text-sm font-bold text-slate-900">Déploiement GLPI &amp; LAMP</h4>
+                <p class="text-xs text-slate-600">Installation d'un serveur Linux Debian, gestion de parc informatique et workflows de tickets d'incidents.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">U5 • SYSTÈME LINUX</span>
+                <h4 class="text-sm font-bold text-slate-900">Administration Linux Debian</h4>
+                <p class="text-xs text-slate-600">Scripting Bash, gestion des droits et permissions, durcissement SSH et services Web Apache/Nginx.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">U6 • VIRTUALISATION</span>
+                <h4 class="text-sm font-bold text-slate-900">VMware &amp; VirtualBox</h4>
+                <p class="text-xs text-slate-600">Création de maquettes multi-machines, réseaux virtuels isolés, snapshots et haute disponibilité.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous Academic Cursus Below -->
+        <div class="space-y-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-600"></i> Cursus Académique Antérieur
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 border-l-4 border-l-slate-700 shadow-sm space-y-1.5">
+              <span class="text-[10px] font-mono text-slate-500 font-bold">2023 – 2024</span>
+              <h4 class="text-sm font-bold text-slate-900">EFREI Paris</h4>
+              <p class="text-xs font-semibold text-slate-700">BTS SIO option SLAM</p>
+              <p class="text-xs text-slate-500">Acquisition des bases en développement logiciel, algorithmique, bases de données SQL et conception web.</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 border-l-4 border-l-slate-500 shadow-sm space-y-1.5">
+              <span class="text-[10px] font-mono text-slate-500 font-bold">2022</span>
+              <h4 class="text-sm font-bold text-slate-900">IUT de Montreuil</h4>
+              <p class="text-xs font-semibold text-slate-700">BUT Informatique</p>
+              <p class="text-xs text-slate-500">Première approche universitaire de l'architecture des ordinateurs, des systèmes et de la programmation.</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 border-l-4 border-l-slate-400 shadow-sm space-y-1.5">
+              <span class="text-[10px] font-mono text-slate-500 font-bold">2021</span>
+              <h4 class="text-sm font-bold text-slate-900">Lycée Polyvalent de Cachan</h4>
+              <p class="text-xs font-semibold text-slate-700">Baccalauréat STMG — Spécialité SIG</p>
+              <p class="text-xs text-slate-500">Option Systèmes d'Information de Gestion : modélisation des processus métiers et gestion des données.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 5. PROJETS -->
+      <!-- ========================================== -->
+      <div id="tab-projets" class="tab-pane space-y-8">
+        
+        <!-- PROJET 01 (France TV Automation) -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] font-mono text-brand-600 font-bold uppercase tracking-wider block">PROJET 01 • AUTOMATISATION CRITIQUE (FRANCE TÉLÉVISIONS)</span>
+              <h3 class="text-xl font-bold text-slate-900">Résolution automatisée de 2 500+ fermetures de commandes sous 48h</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-mono font-bold">TinyTask &amp; Macro Automation</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-l-ft-red text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-slate-900">Contexte :</strong> Suite à un incident sur l'ERP Ariane Cloud (Oracle), plus de 2 500 commandes d'achats se sont trouvées bloquées. Leur clôture manuelle immédiate était impérative afin d'éviter le blocage de la clôture comptable mensuelle du Groupe.
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4 text-ft-orange"></i> Problématique</h4>
+              <ul class="space-y-1.5 text-slate-600">
+                <li class="flex items-start gap-1.5"><span>•</span> <span>Volume d'opérations massif incompatible avec un traitement manuel unitaire sous 48h.</span></li>
+                <li class="flex items-start gap-1.5"><span>•</span> <span>L'interface web ERP n'offrait pas de fonctionnalité native de fermeture globale par lots.</span></li>
+                <li class="flex items-start gap-1.5"><span>•</span> <span>Risque élevé d'erreurs de saisie liées à la répétitivité des clics.</span></li>
+              </ul>
+            </div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5"><i data-lucide="wrench" class="w-4 h-4 text-brand-600"></i> Solution Technique</h4>
+              <ul class="space-y-1.5 text-slate-600">
+                <li class="flex items-start gap-1.5"><span>•</span> <span>Développement d'une séquence automatisée (macro TinyTask) reproduisant les actions exactes de validation.</span></li>
+                <li class="flex items-start gap-1.5"><span>•</span> <span>Déploiement et exécution parallèle du script sur 4 postes de travail de l'équipe.</span></li>
+                <li class="flex items-start gap-1.5"><span>•</span> <span>Exécution automatisée ininterrompue durant 6 heures et audit final de concordance.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+              <strong>Résultat :</strong> 100% des 2 500+ commandes ont été clôturées avec succès dans les délais. La clôture comptable du Groupe a été finalisée sans aucun retard financier.
+            </p>
+          </div>
+        </div>
+
+        <!-- PROJET 02 (Mission Cloisonnement - Exact user specification + Packet Tracer Diagram) -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] font-mono text-brand-600 font-bold uppercase tracking-wider block">PROJET 02 • INFRASTRUCTURE &amp; SEGMENTATION RÉSEAU (H3 HITEMA)</span>
+              <h3 class="text-xl font-bold text-slate-900">Mission Cloisonnement — Segmenter le Réseau d'une PME</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-mono font-bold">Cisco Packet Tracer • VLSM • DMZ</span>
+          </div>
+
+          <!-- Contexte -->
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-l-brand-600 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-slate-900">Contexte &amp; Objectif :</strong> Une entreprise fictive dispose d'un réseau à plat (<code class="font-mono text-brand-700 font-bold">131.129.0.0/16</code>) regroupant indistinctement serveurs, salariés et clients. Ce réseau unique génère des problèmes de congestion, de conflits d'adresses IP et surtout des failles de sécurité importantes. L'objectif : diviser ce réseau en 5 sous-réseaux distincts et les interconnecter via 3 routeurs, tout en isolant les serveurs dans une zone DMZ.
+          </div>
+
+          <!-- Problématique -->
+          <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-200 space-y-2.5">
+            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="alert-octagon" class="w-4 h-4 text-ft-orange"></i> Problématique
+            </h4>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="flex items-start gap-2"><span class="text-ft-orange font-bold">•</span> <span>Réseau à plat sans segmentation : tous les postes (serveurs, clients, salariés) dans le même domaine de broadcast</span></li>
+              <li class="flex items-start gap-2"><span class="text-ft-orange font-bold">•</span> <span>Risques de sécurité majeurs : pas d'isolation entre les services critiques (serveurs) et les utilisateurs</span></li>
+              <li class="flex items-start gap-2"><span class="text-ft-orange font-bold">•</span> <span>Conflits d'adressage IP et congestion réseau croissante</span></li>
+              <li class="flex items-start gap-2"><span class="text-ft-orange font-bold">•</span> <span>Absence de DMZ exposant les serveurs directement au réseau interne</span></li>
+            </ul>
+          </div>
+
+          <!-- Étapes de réalisation -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-brand-600"></i> Étapes de réalisation
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="font-mono text-brand-700 font-bold text-xs">ÉTAPE 1 — ADRESSAGE VLSM</span>
+                <p class="text-slate-700 leading-relaxed">Calcul des masques de sous-réseau adaptés pour 6 sous-réseaux — Direction, Comptabilité, Clients, Secrétariat, Informatique, et DMZ (<code class="font-mono text-slate-900 font-semibold">131.129.160.0/19</code>).</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="font-mono text-brand-700 font-bold text-xs">ÉTAPE 2 — MAQUETTE CISCO PACKET TRACER</span>
+                <p class="text-slate-700 leading-relaxed">Réalisation de la topologie avec 5 switchs Cisco 2960 et 3 routeurs, attribution des adresses IP statiques, configuration des interfaces et des tables de routage.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="font-mono text-brand-700 font-bold text-xs">ÉTAPE 3 — ZONE DMZ</span>
+                <p class="text-slate-700 leading-relaxed">Isolation du serveur (<code class="font-mono text-slate-900 font-semibold">Server0</code>) dans un segment dédié (<code class="font-mono text-slate-900 font-semibold">131.129.160.0/19</code>), accessible uniquement via le routeur de bordure — aucun accès direct depuis le réseau interne.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="font-mono text-brand-700 font-bold text-xs">ÉTAPE 4 — RECETTE</span>
+                <p class="text-slate-700 leading-relaxed">Validation par commandes <code class="font-mono text-slate-900 font-semibold">ping</code>, <code class="font-mono text-slate-900 font-semibold">tracert</code> et <code class="font-mono text-slate-900 font-semibold">traceroute</code> entre tous les sous-réseaux. Tous les postes communiquent via les routeurs. DMZ correctement isolée.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faithful Cisco Packet Tracer Topology Representation -->
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border-2 border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-slate-800 flex items-center gap-2">
+                <i data-lucide="network" class="w-4 h-4 text-brand-600"></i> Topologie Cisco Packet Tracer — 6 Sous-réseaux VLSM, 3 Routeurs &amp; 5 Switchs 2960
+              </span>
+              <span class="text-[10px] font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded font-bold border border-slate-200">
+                Réseau global : 131.129.0.0/16
+              </span>
+            </div>
+
+            <div class="w-full overflow-x-auto bg-slate-50/70 rounded-xl border border-slate-200 p-2">
+              <svg viewBox="0 0 1000 540" class="w-full min-w-[820px] h-auto">
+                <defs>
+                  <!-- Router Symbol -->
+                  <g id="cisco-router">
+                    <ellipse cx="0" cy="6" rx="22" ry="12" fill="#0369a1" stroke="#0c4a6e" stroke-width="1.5"/>
+                    <rect x="-22" y="-4" width="44" height="10" fill="#0284c7"/>
+                    <ellipse cx="0" cy="-4" rx="22" ry="12" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.5"/>
+                    <path d="M-9 -7 L-3 -4 L-9 -1 M9 -7 L3 -4 L9 -1 M-4 -10 L0 -6 L4 -10 M-4 2 L0 -2 L4 2" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <!-- Switch Symbol -->
+                  <g id="cisco-switch">
+                    <rect x="-24" y="-10" width="48" height="20" rx="3" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/>
+                    <path d="M-16 -4 L14 -4 M10 -7 L15 -4 L10 -1 M16 4 L-14 4 M-10 1 L-15 4 L-10 7" stroke="#ffffff" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <!-- PC Symbol -->
+                  <g id="cisco-pc">
+                    <rect x="-15" y="-14" width="30" height="20" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="-11" y="-10" width="22" height="12" fill="#38bdf8"/>
+                    <path d="M-6 6 L6 6 L9 12 L-9 12 Z" fill="#64748b"/>
+                  </g>
+                  <!-- Server Symbol -->
+                  <g id="cisco-server">
+                    <rect x="-14" y="-22" width="28" height="44" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="-9" y="-16" width="18" height="4" rx="1" fill="#38bdf8"/>
+                    <rect x="-9" y="-9" width="18" height="4" rx="1" fill="#94a3b8"/>
+                    <circle cx="6" cy="14" r="2.5" fill="#10b981"/>
+                  </g>
+                </defs>
+
+                <!-- Background -->
+                <rect width="1000" height="540" fill="#ffffff" rx="8"/>
+
+                <!-- SUBNET BOX 1: DIRECTION (Top Left) -->
+                <rect x="115" y="55" width="215" height="205" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" rx="4"/>
+                <text x="125" y="75" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">DIRECTION</text>
+                <text x="125" y="90" font-family="monospace" font-size="10.5" fill="#0284c7" font-weight="bold">131.129.0.0/19</text>
+
+                <!-- SUBNET BOX 2: COMPTA (Bottom Left) -->
+                <rect x="45" y="280" width="175" height="225" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" rx="4"/>
+                <text x="55" y="300" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">COMPTA</text>
+                <text x="55" y="315" font-family="monospace" font-size="10.5" fill="#0284c7" font-weight="bold">131.129.32.0/19</text>
+
+                <!-- SUBNET BOX 3: CLIENTS (Bottom Center-Left) -->
+                <rect x="235" y="280" width="275" height="225" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" rx="4"/>
+                <text x="385" y="300" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">CLIENTS</text>
+                <text x="385" y="315" font-family="monospace" font-size="10.5" fill="#0284c7" font-weight="bold">131.129.64.0/19</text>
+
+                <!-- SUBNET BOX 4: SECRETAIRES (Bottom Center-Right) -->
+                <rect x="528" y="255" width="115" height="265" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" rx="4"/>
+                <text x="535" y="425" font-family="monospace" font-size="10.5" font-weight="bold" fill="#0f172a">SECRETAIRES</text>
+                <text x="535" y="439" font-family="monospace" font-size="9.5" fill="#0284c7" font-weight="bold">131.129.96.0/19</text>
+
+                <!-- SUBNET BOX 5: INFORMATIQUE (Top Right) -->
+                <rect x="655" y="105" width="315" height="170" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" rx="4"/>
+                <text x="860" y="125" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">INFORMATIQUE</text>
+                <text x="860" y="140" font-family="monospace" font-size="10.5" fill="#0284c7" font-weight="bold">131.129.128.0/19</text>
+
+                <!-- SUBNET BOX 6: DMZ (Bottom Right) -->
+                <rect x="665" y="295" width="305" height="215" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" rx="4"/>
+                <text x="875" y="315" font-family="monospace" font-size="11" font-weight="bold" fill="#b91c1c">DMZ</text>
+                <text x="875" y="330" font-family="monospace" font-size="10.5" fill="#dc2626" font-weight="bold">131.129.160.0/19</text>
+
+                <!-- NETWORK CABLES (Black lines with green link triangles) -->
+                <!-- R-Top to Sw-Direction -->
+                <line x1="210" y1="35" x2="210" y2="145" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sw-Direction to PC4 -->
+                <line x1="210" y1="145" x2="285" y2="215" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sw-Direction to R-Left -->
+                <line x1="210" y1="145" x2="225" y2="275" stroke="#1e293b" stroke-width="2"/>
+
+                <!-- R-Left to Sw-Compta -->
+                <line x1="225" y1="275" x2="125" y2="395" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sw-Compta to PC1 -->
+                <line x1="125" y1="395" x2="180" y2="455" stroke="#1e293b" stroke-width="2"/>
+
+                <!-- R-Left to Sw-Clients -->
+                <line x1="225" y1="275" x2="310" y2="395" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sw-Clients to PC0 -->
+                <line x1="310" y1="395" x2="400" y2="455" stroke="#1e293b" stroke-width="2"/>
+
+                <!-- Inter-Router Link: Sw-Clients to R-Right -->
+                <line x1="310" y1="395" x2="585" y2="235" stroke="#1e293b" stroke-width="2"/>
+
+                <!-- R-Right to Sw-Secretaires -->
+                <line x1="585" y1="235" x2="585" y2="375" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sw-Secretaires to PC2 -->
+                <line x1="585" y1="375" x2="585" y2="480" stroke="#1e293b" stroke-width="2"/>
+
+                <!-- R-Right to Sw-Info -->
+                <line x1="585" y1="235" x2="770" y2="175" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sw-Info to PC3 -->
+                <line x1="770" y1="175" x2="915" y2="225" stroke="#1e293b" stroke-width="2"/>
+
+                <!-- R-Right to Sw-DMZ -->
+                <line x1="585" y1="235" x2="725" y2="355" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sw-DMZ to Server0 -->
+                <line x1="725" y1="355" x2="875" y2="455" stroke="#1e293b" stroke-width="2"/>
+
+                <!-- GREEN LINK STATUS TRIANGLES -->
+                <polygon points="210,58 206,66 214,66" fill="#16a34a"/>
+                <polygon points="210,128 206,120 214,120" fill="#16a34a"/>
+                <polygon points="212,165 208,173 216,173" fill="#16a34a"/>
+                <polygon points="223,253 219,245 227,245" fill="#16a34a"/>
+                <polygon points="205,295 203,304 211,300" fill="#16a34a"/>
+                <polygon points="140,377 148,373 142,368" fill="#16a34a"/>
+                <polygon points="242,298 244,307 250,302" fill="#16a34a"/>
+                <polygon points="295,375 287,370 293,365" fill="#16a34a"/>
+                <polygon points="335,380 344,379 340,372" fill="#16a34a"/>
+                <polygon points="560,248 551,249 555,256" fill="#16a34a"/>
+                <polygon points="585,260 581,268 589,268" fill="#16a34a"/>
+                <polygon points="585,355 581,347 589,347" fill="#16a34a"/>
+                <polygon points="610,227 618,229 616,221" fill="#16a34a"/>
+                <polygon points="742,184 734,182 736,190" fill="#16a34a"/>
+                <polygon points="608,255 612,263 618,257" fill="#16a34a"/>
+                <polygon points="705,338 697,336 702,330" fill="#16a34a"/>
+                <polygon points="745,368 749,376 754,370" fill="#16a34a"/>
+                <polygon points="852,440 848,432 843,438" fill="#16a34a"/>
+
+                <!-- DEVICES -->
+                <!-- Router 1 (Top Border Router) -->
+                <use href="#cisco-router" x="210" y="32"/>
+                <text x="236" y="30" font-family="monospace" font-size="9.5" fill="#334155" font-weight="bold">Gig0/0 : 131.129.31.253</text>
+
+                <!-- Switch 2 (Direction) -->
+                <use href="#cisco-switch" x="210" y="145"/>
+                <text x="152" y="162" font-family="monospace" font-size="9" fill="#334155">2960-24TT</text>
+                <text x="165" y="172" font-family="monospace" font-size="9" fill="#334155">Switch2</text>
+
+                <!-- PC4 (Direction) -->
+                <use href="#cisco-pc" x="285" y="218"/>
+                <text x="272" y="242" font-family="monospace" font-size="9" fill="#0f172a" font-weight="bold">PC4</text>
+
+                <!-- Router 2 (2911 Left Aggregation) -->
+                <use href="#cisco-router" x="225" y="275"/>
+                <text x="218" y="300" font-family="monospace" font-size="9" fill="#334155" font-weight="bold">2911 R1</text>
+                <text x="135" y="252" font-family="monospace" font-size="8.5" fill="#0369a1" font-weight="bold">PASSERELLE 131.129.31.254</text>
+                <text x="108" y="274" font-family="monospace" font-size="8.5" fill="#0369a1" font-weight="bold">GW 131.129.63.254</text>
+                <text x="255" y="325" font-family="monospace" font-size="8.5" fill="#0369a1" font-weight="bold">GW 131.129.95.254</text>
+
+                <!-- Switch 0 (Compta) -->
+                <use href="#cisco-switch" x="125" y="395"/>
+                <text x="72" y="415" font-family="monospace" font-size="9" fill="#334155">Switch0</text>
+
+                <!-- PC1 (Compta) -->
+                <use href="#cisco-pc" x="180" y="458"/>
+                <text x="172" y="482" font-family="monospace" font-size="9" fill="#0f172a" font-weight="bold">PC1</text>
+
+                <!-- Switch 1 (Clients) -->
+                <use href="#cisco-switch" x="310" y="395"/>
+                <text x="260" y="415" font-family="monospace" font-size="9" fill="#334155">Switch1</text>
+
+                <!-- PC0 (Clients) -->
+                <use href="#cisco-pc" x="400" y="458"/>
+                <text x="392" y="482" font-family="monospace" font-size="9" fill="#0f172a" font-weight="bold">PC0</text>
+
+                <!-- Router 3 (2911 Right Core/DMZ) -->
+                <use href="#cisco-router" x="585" y="235"/>
+                <text x="572" y="212" font-family="monospace" font-size="9" fill="#334155" font-weight="bold">2911 R2</text>
+                <text x="480" y="235" font-family="monospace" font-size="8.5" fill="#334155">131.129.95.253</text>
+                <text x="532" y="285" font-family="monospace" font-size="8" fill="#0369a1" font-weight="bold">GW .127.254</text>
+                <text x="642" y="220" font-family="monospace" font-size="8.5" fill="#0369a1" font-weight="bold">GW 131.129.159.254</text>
+                <text x="605" y="285" font-family="monospace" font-size="8.5" fill="#dc2626" font-weight="bold">GW DMZ .191.254</text>
+
+                <!-- Switch 4 (Secretaires) -->
+                <use href="#cisco-switch" x="585" y="375"/>
+                <text x="562" y="396" font-family="monospace" font-size="9" fill="#334155">Switch4</text>
+
+                <!-- PC2 (Secretaires) -->
+                <use href="#cisco-pc" x="585" y="482"/>
+                <text x="576" y="506" font-family="monospace" font-size="9" fill="#0f172a" font-weight="bold">PC2</text>
+
+                <!-- Switch 3 (Informatique) -->
+                <use href="#cisco-switch" x="770" y="175"/>
+                <text x="748" y="198" font-family="monospace" font-size="9" fill="#334155">Switch3</text>
+
+                <!-- PC3 (Informatique) -->
+                <use href="#cisco-pc" x="915" y="225"/>
+                <text x="907" y="249" font-family="monospace" font-size="9" fill="#0f172a" font-weight="bold">PC3</text>
+
+                <!-- Switch 5 (DMZ) -->
+                <use href="#cisco-switch" x="725" y="355"/>
+                <text x="695" y="378" font-family="monospace" font-size="9" fill="#334155">Switch5</text>
+
+                <!-- Server0 (DMZ) -->
+                <use href="#cisco-server" x="875" y="455"/>
+                <text x="855" y="492" font-family="monospace" font-size="9.5" fill="#b91c1c" font-weight="bold">Server0</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Résultat -->
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+              <strong>Résultat :</strong> Infrastructure réseau segmentée et opérationnelle — 5 sous-réseaux interconnectés, DMZ isolant le serveur du réseau interne, connectivité totale validée par tests ping/traceroute.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 6. CERTIFICATIONS -->
+      <!-- ========================================== -->
+      <div id="tab-certifications" class="tab-pane space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Certification 1: LPIC-1 (En cours) -->
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 border-t-4 border-t-amber-500 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="terminal" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-mono text-xs font-bold">
+                EN COURS DE PRÉPARATION
+              </span>
+            </div>
+
+            <div class="space-y-1">
+              <span class="text-[11px] font-mono text-slate-500 font-bold uppercase block">LINUX PROFESSIONAL INSTITUTE (LPI)</span>
+              <h3 class="text-xl font-bold text-slate-900">LPIC-1 : Linux Administrator</h3>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Certification internationale validant les compétences d'administration système sous Linux en ligne de commande : architecture système, installation et gestion des paquets (Debian/RedHat), commandes GNU/Unix, gestion des partitions, permissions, processus et configuration réseau.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Administration Linux</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Shell &amp; Scripting Bash</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Systèmes de fichiers &amp; Droits</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Examens 101-500 &amp; 102-500</span>
+            </div>
+          </div>
+
+          <!-- Certification 2: CCNA Introduction to Networks -->
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 border-t-4 border-t-brand-600 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-brand-600 border border-sky-200 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="network" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">
+                VALIDÉE • CISCO NETACAD
+              </span>
+            </div>
+
+            <div class="space-y-1">
+              <span class="text-[11px] font-mono text-slate-500 font-bold uppercase block">CISCO NETWORKING ACADEMY</span>
+              <h3 class="text-xl font-bold text-slate-900">CCNA : Introduction to Networks</h3>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Maîtrise des architectures, modèles (OSI et TCP/IP), protocoles et composants fondamentaux des réseaux informatiques. Configuration initiale de commutateurs et routeurs Cisco IOS, planification d'adressage IPv4/IPv6 (sous-réseaux VLSM) et sécurisation de base des équipements.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Modèles OSI &amp; TCP/IP</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Adressage IPv4 / IPv6 &amp; VLSM</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Configuration Cisco IOS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Switching Ethernet</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 7. VEILLE TECHNOLOGIQUE (GOUVERNEMENT CANADIEN / IA) -->
+      <!-- ========================================== -->
+      <div id="tab-veille" class="tab-pane space-y-6">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+          
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div class="space-y-1">
+              <span class="text-xs font-mono text-brand-600 font-bold uppercase block">FICHE DE VEILLE CYBERSÉCURITÉ &amp; INTELLIGENCE ARTIFICIELLE</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Intrusion sur les réseaux du gouvernement canadien par des acteurs utilisant des outils assistés par IA</h3>
+            </div>
+            <span class="text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+              Incident détecté le 30 novembre • Secteur Public
+            </span>
+          </div>
+
+          <!-- Contexte de l'alerte -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-l-4 border-l-ft-red text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+            <p>
+              <strong class="text-slate-900">Synthèse de l'actualité :</strong> Le gouvernement canadien a annoncé le <strong class="text-slate-900">30 novembre</strong> avoir détecté une activité non autorisée sur ses réseaux informatiques, attribuée à des acteurs malveillants utilisant des <strong class="text-slate-900">outils assistés par Intelligence Artificielle (IA)</strong>.
+            </p>
+            <p>
+              Cette compromission met en lumière une mutation majeure de la menace cyber : l'intégration de modèles d'IA générative et d'automatisation intelligente directement dans les phases de reconnaissance, d'exploitation de vulnérabilités et de mouvement latéral au sein d'infrastructures gouvernementales critiques.
+            </p>
+          </div>
+
+          <!-- 3 Key Analysis Pillars -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-ft-red/10 text-ft-red flex items-center justify-center">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">1. Rôle de l'IA dans l'attaque</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Les outils assistés par IA permettent d'automatiser la cartographie des surfaces d'attaque, d'adapter dynamiquement les charges utiles (payloads) pour contourner les sondes de détection et d'accélérer la recherche de failles configuratives.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <i data-lucide="radar" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">2. Réponse &amp; Confinement</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Dès la détection de l'activité anormale le 30 novembre, les équipes de cybersécurité gouvernementales ont déclenché les protocoles d'isolement des segments affectés, l'analyse forensique des journaux et la révocation préventive des jetons d'accès.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">3. Enseignements SISR</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Face à des attaquants augmentés par l'IA, la défense traditionnelle ne suffit plus : le cloisonnement réseau strict (VLAN/DMZ), le principe du moindre privilège (IAM) et la surveillance comportementale (EDR/SIEM) deviennent indispensables.
+              </p>
+            </div>
+          </div>
+
+          <!-- SISR Takeaways -->
+          <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5 text-xs sm:text-sm">
+            <h4 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-brand-600"></i> Contre-mesures recommandées pour l'administrateur SISR
+            </h4>
+            <ul class="space-y-1.5 text-slate-700">
+              <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> <span><strong>Segmentation &amp; Zero Trust :</strong> Cloisonner strictement les sous-réseaux pour bloquer tout mouvement latéral automatisé.</span></li>
+              <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> <span><strong>Durcissement des identités (IAM / MFA) :</strong> Appliquer l'authentification multifacteur et réviser régulièrement les habilitations applicatives.</span></li>
+              <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> <span><strong>Détection comportementale :</strong> Déployer des solutions EDR/SIEM capables de repérer les requêtes anormales générées à haute vitesse par des scripts IA.</span></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 8. TABLEAU DE SYNTHÈSE OFFICIEL (ÉPREUVE E5) -->
+      <!-- ========================================== -->
+      <div id="tab-synthese" class="tab-pane space-y-6">
+        
+        <!-- Action & Filter Bar (Hidden on Print) -->
+        <div class="no-print bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-bold text-slate-700 block">Filtrer les lignes par bloc de compétences :</span>
+            <div class="flex flex-wrap gap-1.5" id="skill-filter-buttons">
+              <button onclick="filterSynthese('all', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition-all">
+                Toutes les réalisations (9)
+              </button>
+              <button onclick="filterSynthese('C1', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                Gérer le patrimoine
+              </button>
+              <button onclick="filterSynthese('C2', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                Incidents &amp; demandes
+              </button>
+              <button onclick="filterSynthese('C3', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                Présence en ligne
+              </button>
+              <button onclick="filterSynthese('C4', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                Mode projet
+              </button>
+              <button onclick="filterSynthese('C5', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                Mise à disposition
+              </button>
+              <button onclick="filterSynthese('C6', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                Développement pro
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 self-start lg:self-center flex-shrink-0">
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition-all">
+              <i data-lucide="printer" class="w-4 h-4"></i> Imprimer / Exporter PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- OFFICIAL E5 SYNTHESIS SHEET -->
+        <div id="synthese-official-sheet" class="bg-white p-5 sm:p-8 rounded-3xl border border-slate-300 shadow-sm space-y-6">
+          
+          <!-- Official Header Title -->
+          <div class="text-center border-b-2 border-slate-900 pb-4 space-y-1">
+            <p class="text-xs font-mono font-bold tracking-widest text-slate-500 uppercase">Annexe officielle — Épreuve E5</p>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-tight">
+              BTS Services Informatiques aux Organisations — Session 2027
+            </h2>
+            <p class="text-sm font-bold text-slate-700">Tableau de synthèse des réalisations professionnelles</p>
+          </div>
+
+          <!-- Official Candidate & Training Identification Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border border-slate-300 rounded-xl overflow-hidden text-xs">
+            
+            <!-- Left Block: Name, Candidate ID, Center -->
+            <div class="md:col-span-7 divide-y divide-slate-300 border-b md:border-b-0 md:border-r border-slate-300">
+              <div class="grid grid-cols-12">
+                <div class="col-span-5 bg-slate-100 print-bg-slate p-3 font-bold text-slate-800 border-r border-slate-300">
+                  NOM et prénom :
+                </div>
+                <div class="col-span-7 p-3 font-extrabold text-slate-900 text-sm">
+                  BOUDEKAK Alan
+                </div>
+              </div>
+              <div class="grid grid-cols-12">
+                <div class="col-span-5 bg-slate-100 print-bg-slate p-3 font-bold text-slate-800 border-r border-slate-300">
+                  N° candidat :
+                </div>
+                <div class="col-span-7 p-3 font-mono text-slate-600">
+                  En cours d'attribution
+                </div>
+              </div>
+              <div class="grid grid-cols-12">
+                <div class="col-span-5 bg-slate-100 print-bg-slate p-3 font-bold text-slate-800 border-r border-slate-300">
+                  Centre de formation :
+                </div>
+                <div class="col-span-7 p-3 font-bold text-slate-900">
+                  H3 Hitema — Paris
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Block: Option SISR/SLAM & Portfolio URL -->
+            <div class="md:col-span-5 divide-y divide-slate-300 flex flex-col justify-between">
+              <div class="p-3 bg-slate-50 space-y-2">
+                <span class="font-bold text-slate-800 block">Option :</span>
+                <div class="flex items-center gap-6">
+                  <div class="flex items-center gap-2 font-extrabold text-slate-900">
+                    <span class="w-5 h-5 rounded border-2 border-slate-900 bg-slate-900 text-white inline-flex items-center justify-center text-xs">✓</span>
+                    <span>SISR</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-slate-400">
+                    <span class="w-5 h-5 rounded border border-slate-300 bg-white inline-flex items-center justify-center text-xs"></span>
+                    <span>SLAM</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 space-y-1 flex-grow flex flex-col justify-center">
+                <span class="font-bold text-slate-800 block">Adresse URL du portfolio :</span>
+                <div class="flex items-center justify-between gap-2 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200">
+                  <a href="https://re-alan.github.io/portfolio/" target="_blank" rel="noopener noreferrer" id="portfolio-url-text" class="font-mono text-[11px] text-brand-700 hover:underline font-semibold truncate">
+                    https://re-alan.github.io/portfolio/
+                  </a>
+                  <button onclick="copyPortfolioUrl()" title="Copier l'URL" class="no-print text-slate-500 hover:text-slate-900 p-1 rounded transition-colors flex-shrink-0">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <span id="copy-feedback" class="no-print text-[10px] text-emerald-600 font-semibold hidden">Lien copié dans le presse-papiers !</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Matrix Table -->
+          <div class="overflow-x-auto border border-slate-300 rounded-xl">
+            <table class="official-e5-table w-full text-left border-collapse min-w-[1150px]" id="synthese-table">
+              <thead>
+                <!-- Top Competency Group Row -->
+                <tr class="bg-slate-900 print-bg-dark text-white text-[11px] font-bold align-top">
+                  <th rowspan="2" class="p-3 border-r border-slate-700 w-[26%] align-middle">
+                    <span class="block text-xs uppercase tracking-wider text-brand-400 mb-1">Réalisations professionnelles</span>
+                    <span class="font-normal text-slate-300 text-[10.5px]">(intitulé et liste des documents et productions associés)</span>
+                  </th>
+                  <th rowspan="2" class="p-3 border-r border-slate-700 w-[10%] text-center align-middle">
+                    <span class="block text-xs uppercase tracking-wider text-brand-400 mb-1">Période</span>
+                    <span class="font-normal text-slate-300 text-[10px]">(JJ/MM/AA au JJ/MM/AA)</span>
+                  </th>
+                  <th class="p-2.5 border-r border-slate-700 w-[10.6%] text-center bg-slate-800">
+                    Gérer le patrimoine informatique
+                  </th>
+                  <th class="p-2.5 border-r border-slate-700 w-[10.6%] text-center bg-slate-800">
+                    Répondre aux incidents et aux demandes d’assistance et d’évolution
+                  </th>
+                  <th class="p-2.5 border-r border-slate-700 w-[10.6%] text-center bg-slate-800">
+                    Développer la présence en ligne de l’organisation
+                  </th>
+                  <th class="p-2.5 border-r border-slate-700 w-[10.6%] text-center bg-slate-800">
+                    Travailler en mode projet
+                  </th>
+                  <th class="p-2.5 border-r border-slate-700 w-[10.6%] text-center bg-slate-800">
+                    Mettre à disposition des utilisateurs un service informatique
+                  </th>
+                  <th class="p-2.5 w-[10.6%] text-center bg-slate-800">
+                    Organiser son développement professionnel
+                  </th>
+                </tr>
+
+                <!-- Sub-Competencies Detailed Criteria Row (Exact Official Text) -->
+                <tr class="bg-slate-100 print-bg-slate text-slate-700 text-[9.5px] leading-snug align-top border-b-2 border-slate-400">
+                  <th class="p-2 border-r border-slate-300 font-normal">
+                    <ul class="space-y-1">
+                      <li>▸ Recenser et identifier les ressources numériques</li>
+                      <li>▸ Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</li>
+                      <li>▸ Mettre en place et vérifier les niveaux d’habilitation associés à un service</li>
+                      <li>▸ Vérifier les conditions de la continuité d’un service informatique</li>
+                      <li>▸ Gérer des sauvegardes</li>
+                      <li>▸ Vérifier le respect des règles d’utilisation des ressources numériques</li>
+                    </ul>
+                  </th>
+                  <th class="p-2 border-r border-slate-300 font-normal">
+                    <ul class="space-y-1">
+                      <li>▸ Collecter, suivre et orienter des demandes</li>
+                      <li>▸ Traiter des demandes concernant les services réseau et système, applicatifs</li>
+                      <li>▸ Traiter des demandes concernant les applications</li>
+                    </ul>
+                  </th>
+                  <th class="p-2 border-r border-slate-300 font-normal">
+                    <ul class="space-y-1">
+                      <li>▸ Participer à la valorisation de l’image de l’organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</li>
+                      <li>▸ Référencer les services en ligne de l’organisation et mesurer leur visibilité</li>
+                      <li>▸ Participer à l’évolution d’un site Web exploitant les données de l’organisation</li>
+                    </ul>
+                  </th>
+                  <th class="p-2 border-r border-slate-300 font-normal">
+                    <ul class="space-y-1">
+                      <li>▸ Analyser les objectifs et les modalités d’organisation d’un projet</li>
+                      <li>▸ Planifier les activités</li>
+                      <li>▸ Évaluer les indicateurs de suivi d’un projet et analyser les écarts</li>
+                    </ul>
+                  </th>
+                  <th class="p-2 border-r border-slate-300 font-normal">
+                    <ul class="space-y-1">
+                      <li>▸ Réaliser les tests d’intégration et d’acceptation d’un service</li>
+                      <li>▸ Déployer un service</li>
+                      <li>▸ Accompagner les utilisateurs dans la mise en place d’un service</li>
+                    </ul>
+                  </th>
+                  <th class="p-2 font-normal">
+                    <ul class="space-y-1">
+                      <li>▸ Mettre en place son environnement d’apprentissage personnel</li>
+                      <li>▸ Mettre en œuvre des outils et stratégies de veille informationnelle</li>
+                      <li>▸ Gérer son identité professionnelle</li>
+                      <li>▸ Développer son projet professionnel</li>
+                    </ul>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody class="divide-y divide-slate-300 text-xs">
+                
+                <!-- ==================================================== -->
+                <!-- SECTION 1 : RÉALISATION EN COURS DE FORMATION -->
+                <!-- ==================================================== -->
+                <tr class="bg-slate-200/80 print-bg-slate">
+                  <td colspan="8" class="px-3 py-2 font-extrabold text-slate-900 uppercase tracking-wide text-[11px]">
+                    Réalisation en cours de formation
+                  </td>
+                </tr>
+
+                <!-- Formation Row 1 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C1 C4 C5">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Mission Cloisonnement : Segmentation réseau VLSM d'une PME (6 sous-réseaux) et déploiement d'une zone DMZ sous Cisco Packet Tracer</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Maquette Packet Tracer (.pkt), Plan d'adressage VLSM (131.129.0.0/16), Cahier de recette ping/traceroute.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    12/01/26 au 13/02/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 text-center align-middle text-slate-300"></td>
+                </tr>
+
+                <!-- Formation Row 2 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C1 C2 C5">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Déploiement et administration d'une solution ITSM GLPI sur serveur Linux Debian (pile LAMP) et intégration Active Directory</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Documentation d'installation Linux/LAMP, Paramétrage AD DS &amp; GPO Windows Server, Fiches de tests d'inventaire.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    02/03/26 au 27/03/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 text-center align-middle text-slate-300"></td>
+                </tr>
+
+                <!-- Formation Row 3 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C1 C4 C5">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Sécurisation d'une infrastructure réseau d'entreprise avec pare-feu pfSense (règles de filtrage, zone DMZ et tunnel VPN)</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Schéma d'architecture sécurisée, Matrice des flux pare-feu, Rapport de validation VPN IPSec/OpenVPN.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    04/05/26 au 29/05/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 text-center align-middle text-slate-300"></td>
+                </tr>
+
+                <!-- Formation Row 4 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C3 C6">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Conception et mise en ligne du Portfolio professionnel BTS SIO SISR &amp; dispositif de veille technologique (cybersécurité / IA)</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Site Web Portfolio (https://re-alan.github.io/portfolio/), Synthèse de veille (cyberattaque gouvernement canadien / IA), Certifications CCNA &amp; LPIC-1.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    15/09/25 au 30/11/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 text-center align-middle font-black text-base text-slate-900">X</td>
+                </tr>
+
+                <!-- ==================================================== -->
+                <!-- SECTION 2 : MILIEU PROFESSIONNEL - 1ÈRE ANNÉE -->
+                <!-- ==================================================== -->
+                <tr class="bg-slate-200/80 print-bg-slate">
+                  <td colspan="8" class="px-3 py-2 font-extrabold text-slate-900 uppercase tracking-wide text-[11px]">
+                    Réalisations en milieu professionnel en cours de première année (France Télévisions — MOA SIG)
+                  </td>
+                </tr>
+
+                <!-- Pro Year 1 Row 1 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C1 C2 C5">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Support applicatif N1/N2 et traitement de +800 tickets d'incidents sur les outils Finance (Ariane Cloud, SAP Concur) via AlixNow</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Suivi d'activité ITSM AlixNow (SLA &lt; 24h), Fiches réflexes de diagnostic, Comptes-rendus de résolution.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    01/09/25 au 31/08/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 text-center align-middle text-slate-300"></td>
+                </tr>
+
+                <!-- Pro Year 1 Row 2 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C1 C2">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Gestion des identités et des habilitations (IAM) : création, modification et clôture des accès utilisateurs sur Ariane Cloud, SAP Concur et Cegedim</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Matrice des profils et rôles métiers, Procédure de contrôle des entrées/mobilités/sorties RH.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    15/09/25 au 31/08/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 text-center align-middle text-slate-300"></td>
+                </tr>
+
+                <!-- Pro Year 1 Row 3 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C1 C2 C4">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Résolution automatisée d'un incident critique : clôture par lots de +2 500 commandes bloquées sous 48h avant clôture comptable</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Séquence d'automatisation macro TinyTask déployée sur 4 postes, Rapport de contrôle post-exécution.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    10/11/25 au 12/11/25
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 text-center align-middle text-slate-300"></td>
+                </tr>
+
+                <!-- ==================================================== -->
+                <!-- SECTION 3 : MILIEU PROFESSIONNEL - 2ÈME ANNÉE -->
+                <!-- ==================================================== -->
+                <tr class="bg-slate-200/80 print-bg-slate">
+                  <td colspan="8" class="px-3 py-2 font-extrabold text-slate-900 uppercase tracking-wide text-[11px]">
+                    Réalisations en milieu professionnel en cours de seconde année (France Télévisions — MOA SIG)
+                  </td>
+                </tr>
+
+                <!-- Pro Year 2 Row 1 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C1 C2 C5">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Accompagnement aux clôtures comptables mensuelles, traitement des factures dissociées et gestion des référentiels bancaires (RIB) sur Ariane Cloud &amp; Concur</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Checklist de contrôle pré-clôture, Procédure de vérification sécurisée des coordonnées bancaires.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    01/09/26 au 30/11/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 text-center align-middle text-slate-300"></td>
+                </tr>
+
+                <!-- Pro Year 2 Row 2 -->
+                <tr class="synthese-row hover:bg-slate-50 transition-colors" data-skills="C2 C5 C6">
+                  <td class="p-3 border-r border-slate-300 align-top">
+                    <strong class="text-slate-900 block font-bold mb-1">Rédaction et mise à jour de la base documentaire MOA SIG et accompagnement des utilisateurs sur le SI Finance</strong>
+                    <span class="text-[11px] text-slate-600 block"><em>Productions :</em> Guides utilisateurs illustrés (ordres de mission, notes de frais Concur), Base de connaissances support.</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-300 text-center font-mono text-[11px] text-slate-700 align-middle">
+                    14/09/26 au 30/11/26
+                  </td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle text-slate-300"></td>
+                  <td class="p-2 border-r border-slate-300 text-center align-middle font-black text-base text-slate-900">X</td>
+                  <td class="p-2 text-center align-middle font-black text-base text-slate-900">X</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Official Signature / Validation Footer Box -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs text-slate-600">
+            <div class="border border-slate-300 rounded-xl p-3.5 bg-slate-50">
+              <strong class="text-slate-900 block mb-1">Certification du candidat :</strong>
+              <span>Je soussigné(e) <strong>BOUDEKAK Alan</strong> certifie l'exactitude des informations portées dans le présent tableau de synthèse.</span>
+            </div>
+            <div class="border border-slate-300 rounded-xl p-3.5 bg-slate-50 flex flex-col justify-between">
+              <strong class="text-slate-900 block">Visa du centre de formation / de l'entreprise :</strong>
+              <span class="text-[11px] text-slate-400 italic mt-3">Cachet et signature (H3 Hitema Paris / France Télévisions)</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-xs text-slate-500 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center space-x-2">
+        <span>Portfolio BTS SIO SISR</span>
+        <span>•</span>
+        <strong class="text-slate-900">Alan Boudekak</strong>
+        <span>•</span>
+        <span>France Télévisions</span>
+      </div>
+      <div class="font-mono text-[11px] flex items-center gap-3">
+        <span>H3 Hitema Paris</span>
+        <span>•</span>
+        <a href="https://re-alan.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline font-semibold">re-alan.github.io/portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC (NO AUDIO, CLEAN SMOOTH TRANSITIONS) -->
+  <script>
+    const TABS = [
+      { id: 'accueil', title: 'Accueil', desc: 'Présentation générale, coordonnées et missions en apprentissage chez France Télévisions.' },
+      { id: 'experience', title: 'Expérience', desc: 'Parcours professionnel et responsabilités en support informatique et relation client.' },
+      { id: 'entreprise', title: 'Entreprise', desc: 'Découverte de France Télévisions, de la Direction MOA SIG et de mon environnement applicatif.' },
+      { id: 'ecole', title: 'École', desc: 'Formation BTS SIO option SISR à H3 Hitema Paris et cursus académique suivi.' },
+      { id: 'projets', title: 'Projets', desc: 'Réalisations techniques en entreprise et projets d\'infrastructure réseau.' },
+      { id: 'certifications', title: 'Certifications', desc: 'Certifications professionnelles en administration système Linux et réseaux Cisco.' },
+      { id: 'veille', title: 'Veille', desc: 'Veille technologique et cybersécurité sur l\'évolution des menaces informatiques.' },
+      { id: 'synthese', title: 'Tableau de synthèse', desc: 'Grille officielle Épreuve E5 des compétences et réalisations BTS SIO SISR.' }
+    ];
+
+    let currentTab = 'accueil';
+
+    function renderNav() {
+      const container = document.getElementById('nav-container');
+      const mobileContainer = document.getElementById('mobile-menu');
+      container.innerHTML = '';
+      mobileContainer.innerHTML = '';
+
+      TABS.forEach((tab) => {
+        const isActive = tab.id === currentTab;
+
+        // Desktop Button (Direct section names only, aligned far right)
+        const btn = document.createElement('button');
+        btn.onclick = () => switchTab(tab.id);
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+          isActive
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+        }`;
+        btn.textContent = tab.title;
+        container.appendChild(btn);
+
+        // Mobile Button
+        const mBtn = document.createElement('button');
+        mBtn.onclick = () => { switchTab(tab.id); toggleMobileMenu(); };
+        mBtn.className = `w-full text-left px-3.5 py-2.5 text-xs font-bold rounded-xl flex items-center justify-between transition-colors ${
+          isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+        }`;
+        mBtn.innerHTML = `<span>${tab.title}</span><i data-lucide="chevron-right" class="w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}"></i>`;
+        mobileContainer.appendChild(mBtn);
+      });
+
+      lucide.createIcons();
+    }
+
+    function switchTab(tabId) {
+      if (tabId === currentTab) return;
+
+      const targetTab = TABS.find(t => t.id === tabId) || TABS[0];
+
+      const currentPane = document.getElementById('tab-' + currentTab);
+      if (currentPane) currentPane.classList.remove('active');
+
+      document.getElementById('section-title').textContent = targetTab.title;
+      document.getElementById('section-desc').textContent = targetTab.desc;
+
+      const targetPane = document.getElementById('tab-' + tabId);
+      if (targetPane) {
+        targetPane.classList.remove('active');
+        void targetPane.offsetWidth;
+        targetPane.classList.add('active');
+      }
+
+      currentTab = tabId;
+      renderNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleAccordion(id) {
+      const content = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      if (!content) return;
+
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      } else {
+        content.classList.add('hidden');
+        if (icon) icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function switchTool(toolId) {
+      document.querySelectorAll('.tool-panel').forEach(panel => panel.classList.add('hidden'));
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.className = 'tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all';
+      });
+
+      const activePanel = document.getElementById('tool-panel-' + toolId);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      const activeBtn = document.getElementById('tool-btn-' + toolId);
+      if (activeBtn) {
+        activeBtn.className = 'tool-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm border border-slate-900 flex items-center gap-2 transition-all';
+      }
+    }
+
+    function filterSynthese(skill, btnElement) {
+      const rows = document.querySelectorAll('.synthese-row');
+      const buttons = document.querySelectorAll('.skill-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+
+      if (btnElement) {
+        btnElement.classList.remove('bg-slate-100', 'text-slate-700');
+        btnElement.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+      }
+
+      rows.forEach(row => {
+        if (skill === 'all') {
+          row.style.display = '';
+        } else {
+          const rowSkills = row.getAttribute('data-skills') || '';
+          row.style.display = rowSkills.includes(skill) ? '' : 'none';
+        }
+      });
+    }
+
+    function copyPortfolioUrl() {
+      const urlText = 'https://re-alan.github.io/portfolio/';
+      const tempInput = document.createElement('input');
+      tempInput.value = urlText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const feedback = document.getElementById('copy-feedback');
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2500);
+      }
+    }
+
+    window.onload = function() {
+      renderNav();
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
