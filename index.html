@@ -12,6 +12,11 @@
       theme: {
         extend: {
           colors: {
+            paper: {
+              50: '#FAF9F6',
+              100: '#F3F1EC',
+              200: '#E6E2D8',
+            },
             brand: {
               50: '#f0f9ff',
               100: '#e0f2fe',
@@ -29,6 +34,7 @@
             }
           },
           fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
             sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'Fira Code', 'monospace']
           }
@@ -40,12 +46,19 @@
   <!-- Google Fonts & Lucide Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     body {
       font-family: 'Inter', sans-serif;
+      background-color: #FAF9F6;
+      background-image: radial-gradient(#e2e8f0 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     /* Smooth modern page transition (Fade & Slide-Up, no sound) */
@@ -55,13 +68,13 @@
 
     .tab-pane.active {
       display: block;
-      animation: pageReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: pageReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes pageReveal {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -92,13 +105,20 @@
       animation-play-state: paused;
     }
 
+    /* Editorial card shadow */
+    .editorial-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.02);
+    }
+
     /* Clean scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: #FAF9F6;
     }
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
@@ -112,6 +132,7 @@
     @media print {
       body {
         background: #ffffff !important;
+        background-image: none !important;
         color: #000000 !important;
       }
       header, footer, .ticker-wrap, .no-print, #section-header-bar {
@@ -171,24 +192,32 @@
     }
   </style>
 </head>
-<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+<body class="min-h-full flex flex-col text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- TOP COLOR ACCENT BAR (FRANCE TV PALETTE) -->
+  <div class="h-1 w-full flex">
+    <div class="w-1/4 bg-ft-red"></div>
+    <div class="w-1/4 bg-ft-orange"></div>
+    <div class="w-1/4 bg-ft-blue"></div>
+    <div class="w-1/4 bg-ft-green"></div>
+  </div>
 
   <!-- HEADER & RIGHT-ALIGNED NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       
       <!-- Brand Logo (Far Left) -->
-      <div class="flex items-center gap-3 cursor-pointer flex-shrink-0" onclick="switchTab('accueil')">
-        <div class="flex items-center bg-slate-900 rounded-xl px-3 py-1.5 shadow-sm hover:opacity-95 transition-opacity">
+      <div class="flex items-center gap-3 cursor-pointer flex-shrink-0 group" onclick="switchTab('accueil')">
+        <div class="flex items-center bg-slate-900 rounded-xl px-3 py-1.5 shadow-sm group-hover:bg-slate-800 transition-colors">
           <span class="font-extrabold text-white text-base tracking-tight">france</span>
           <div class="w-2.5 h-2.5 rounded-full bg-ft-red mx-1.5"></div>
           <span class="font-bold text-ft-orange text-sm">.t</span>
           <span class="font-bold text-ft-blue text-sm">v</span>
         </div>
-        <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+        <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
         <div class="hidden sm:flex flex-col">
-          <span class="text-sm font-bold text-slate-900 leading-tight">Alan Boudekak</span>
-          <span class="text-[11px] font-mono text-slate-500">BTS SIO SISR</span>
+          <span class="text-sm font-extrabold text-slate-900 leading-tight tracking-tight">Alan Boudekak</span>
+          <span class="text-[11px] font-mono text-slate-500">BTS SIO • Option SISR</span>
         </div>
       </div>
 
@@ -198,7 +227,7 @@
       </nav>
 
       <!-- Mobile / Tablet Menu Toggle -->
-      <button onclick="toggleMobileMenu()" aria-label="Ouvrir le menu" class="xl:hidden ml-auto p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-200 transition-colors flex items-center gap-2 text-xs font-bold">
+      <button onclick="toggleMobileMenu()" aria-label="Ouvrir le menu" class="xl:hidden ml-auto p-2.5 rounded-xl bg-paper-100 text-slate-800 hover:bg-paper-200 border border-slate-200 transition-colors flex items-center gap-2 text-xs font-bold">
         <span class="hidden sm:inline">Menu</span>
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
@@ -211,23 +240,21 @@
   </header>
 
   <!-- LIVE TICKER BANNER -->
-  <div class="bg-white border-b border-slate-200 overflow-hidden py-2 text-xs font-mono text-slate-600">
+  <div class="bg-paper-100 border-b border-slate-200/80 overflow-hidden py-2 text-xs font-mono text-slate-600">
     <div class="flex whitespace-nowrap ticker-wrap">
       <div class="flex items-center space-x-8 px-4">
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">France Télévisions</strong> : Support MOA SIG</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">ERP</strong> : Ariane Cloud (Oracle)</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">École</strong> : BTS SIO SISR (H3 Hitema Paris)</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Volume Tickets</strong> : +800 traités en 1 an</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">ITSM</strong> : AlixNow / ServiceNow &amp; SAP Concur</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Certifications</strong> : CCNA &amp; LPIC-1</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-red"></span><strong class="text-slate-900">France Télévisions</strong> : Apprenti Support MOA SIG</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-blue"></span><strong class="text-slate-900">Applications</strong> : Ariane Cloud &amp; SAP Concur</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-green"></span><strong class="text-slate-900">École</strong> : H3 Hitema Paris (BTS SIO SISR)</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-orange"></span><strong class="text-slate-900">Activité Support</strong> : +800 tickets résolus en 1 an</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-800"></span><strong class="text-slate-900">Certifications</strong> : CCNA &amp; LPIC-1</span>
       </div>
       <div class="flex items-center space-x-8 px-4">
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">France Télévisions</strong> : Support MOA SIG</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">ERP</strong> : Ariane Cloud (Oracle)</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">École</strong> : BTS SIO SISR (H3 Hitema Paris)</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Volume Tickets</strong> : +800 traités en 1 an</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong class="text-slate-900">ITSM</strong> : AlixNow / ServiceNow &amp; SAP Concur</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-600"></span><strong class="text-slate-900">Certifications</strong> : CCNA &amp; LPIC-1</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-red"></span><strong class="text-slate-900">France Télévisions</strong> : Apprenti Support MOA SIG</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-blue"></span><strong class="text-slate-900">Applications</strong> : Ariane Cloud &amp; SAP Concur</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-green"></span><strong class="text-slate-900">École</strong> : H3 Hitema Paris (BTS SIO SISR)</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ft-orange"></span><strong class="text-slate-900">Activité Support</strong> : +800 tickets résolus en 1 an</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-800"></span><strong class="text-slate-900">Certifications</strong> : CCNA &amp; LPIC-1</span>
       </div>
     </div>
   </div>
@@ -242,12 +269,12 @@
           Accueil
         </h1>
         <p id="section-desc" class="text-slate-600 mt-1.5 max-w-3xl text-sm sm:text-base">
-          Présentation générale, coordonnées et missions en apprentissage chez France Télévisions.
+          Mon parcours en alternance chez France Télévisions et mes réalisations en administration systèmes et réseaux.
         </p>
       </div>
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-medium shadow-sm self-start sm:self-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-semibold shadow-sm self-start sm:self-auto">
         <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
-        <span>Apprenti Support MOA SIG</span>
+        <span>Alternance 2025 – 2027</span>
       </div>
     </div>
 
@@ -260,169 +287,249 @@
       <div id="tab-accueil" class="tab-pane active space-y-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          <!-- Hero Intro -->
+          <!-- Hero Intro (Left 7 cols) -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
-              En apprentissage • BTS SIO SISR • 2025 – 2027
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-semibold shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-ft-red"></span>
+              <span>Paris 15e • Siège France Télévisions &amp; H3 Hitema</span>
             </div>
 
             <div class="space-y-2">
-              <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">
-                Alan <span class="text-brand-600">Boudekak</span>
+              <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                Alan <span class="underline decoration-ft-blue decoration-4 underline-offset-4">Boudekak</span>
               </h2>
-              <p class="text-lg font-mono font-bold text-slate-700">Spécialiste Support Applicatif &amp; Infrastructure SISR</p>
+              <p class="text-base sm:text-lg font-mono font-semibold text-slate-700">
+                Apprenti Support MOA SIG &amp; Technicien Infrastructure SISR
+              </p>
             </div>
 
             <p class="text-slate-600 text-base leading-relaxed">
-              Étudiant en BTS SIO option SISR à H3 Hitema Paris, actuellement en alternance chez <strong class="text-slate-900">France Télévisions</strong> au sein du support MOA SIG. Spécialisé dans la qualification d'incidents applicatifs, la gestion du ticketing via ServiceNow / AlixNow, l'administration applicative (<strong class="text-slate-900">Ariane CLOUD, SAP Concur</strong>) et la rédaction de documentation technique pour optimiser l'expérience utilisateur.
+              Actuellement en deuxième année de <strong class="text-slate-900">BTS SIO option SISR</strong> à H3 Hitema, j'effectue mon alternance au sein de la direction des systèmes d'information de gestion (<strong class="text-slate-900">MOA SIG</strong>) de <strong class="text-slate-900">France Télévisions</strong>. Au quotidien, j'assure l'assistance aux utilisateurs sur les applications financières (<strong class="text-slate-900">Ariane CLOUD, SAP Concur</strong>), la gestion des habilitations et le traitement des incidents via ServiceNow / AlixNow.
             </p>
 
-            <!-- Quick Contacts -->
+            <!-- Quick Contacts Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <a href="tel:0665175959" class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm shadow-sm transition-all">
-                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="phone" class="w-4 h-4"></i></div>
+              <a href="tel:0665175959" class="editorial-card p-3.5 rounded-xl hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm transition-all">
+                <div class="p-2 rounded-lg bg-paper-100 text-slate-800"><i data-lucide="phone" class="w-4 h-4"></i></div>
                 <span class="font-medium">06 65 17 59 59</span>
               </a>
-              <a href="mailto:alanboudekak@gmail.com" class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm shadow-sm transition-all">
-                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="mail" class="w-4 h-4"></i></div>
+              <a href="mailto:alanboudekak@gmail.com" class="editorial-card p-3.5 rounded-xl hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm transition-all">
+                <div class="p-2 rounded-lg bg-paper-100 text-slate-800"><i data-lucide="mail" class="w-4 h-4"></i></div>
                 <span class="truncate font-medium">alanboudekak@gmail.com</span>
               </a>
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3 text-slate-700 text-sm shadow-sm">
-                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+              <div class="editorial-card p-3.5 rounded-xl flex items-center gap-3 text-slate-700 text-sm">
+                <div class="p-2 rounded-lg bg-paper-100 text-slate-800"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
                 <span class="font-medium">Île-de-France • Permis B</span>
               </div>
-              <a href="https://linkedin.com/in/alan-boudekak" target="_blank" rel="noopener noreferrer" class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm shadow-sm transition-all">
-                <div class="p-2 rounded-lg bg-slate-100 text-slate-800"><i data-lucide="linkedin" class="w-4 h-4"></i></div>
+              <a href="https://linkedin.com/in/alan-boudekak" target="_blank" rel="noopener noreferrer" class="editorial-card p-3.5 rounded-xl hover:border-slate-400 flex items-center gap-3 text-slate-700 hover:text-slate-900 text-sm transition-all">
+                <div class="p-2 rounded-lg bg-paper-100 text-slate-800"><i data-lucide="linkedin" class="w-4 h-4"></i></div>
                 <span class="truncate font-medium">linkedin.com/in/alan-boudekak</span>
               </a>
             </div>
 
-            <!-- Languages & Quick CV CTA -->
+            <!-- Languages & Action Buttons -->
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm">
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">
                   Français : <strong class="text-slate-900">Natif</strong>
                 </span>
-                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm">
-                  Anglais : <strong class="text-slate-900">Niveau B1</strong>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">
+                  Anglais : <strong class="text-slate-900">B1</strong>
                 </span>
-                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm">
-                  Espagnol : <strong class="text-slate-900">Niveau A2</strong>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">
+                  Espagnol : <strong class="text-slate-900">A2</strong>
                 </span>
               </div>
 
-              <button onclick="switchTab('cv')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition-all">
-                <i data-lucide="file-text" class="w-4 h-4"></i> Consulter mon CV
-              </button>
+              <div class="flex items-center gap-2">
+                <button onclick="switchTab('cv')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition-all">
+                  <i data-lucide="file-text" class="w-4 h-4"></i> Voir mon CV
+                </button>
+                <button onclick="switchTab('synthese')" class="px-4 py-2 rounded-xl bg-white hover:bg-paper-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center gap-2 transition-all">
+                  <i data-lucide="table" class="w-4 h-4"></i> Tableau E5
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Enterprise Highlight Card -->
+          <!-- Realistic France Télévisions Employee Badge Card (Right 5 cols) -->
           <div class="lg:col-span-5 space-y-4">
-            <div class="bg-white p-6 rounded-2xl border-l-4 border-l-ft-red border border-slate-200 shadow-sm relative overflow-hidden">
-              <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div class="bg-white rounded-3xl border border-slate-300 shadow-md overflow-hidden relative">
+              <!-- Lanyard Slot Top Detail -->
+              <div class="bg-slate-900 px-6 py-3 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <div class="w-3 h-3 rounded-full bg-ft-red"></div>
-                  <div class="w-3 h-3 rounded-full bg-ft-orange"></div>
-                  <div class="w-3 h-3 rounded-full bg-ft-blue"></div>
+                  <span class="font-extrabold text-white text-base tracking-tight">france</span>
+                  <span class="w-2 h-2 rounded-full bg-ft-red"></span>
+                  <span class="font-bold text-ft-orange text-sm">.t</span>
+                  <span class="font-bold text-ft-blue text-sm">v</span>
                 </div>
-                <span class="text-xs font-mono font-bold text-slate-500">MOA SIG - SI Finance</span>
+                <span class="text-[10px] font-mono tracking-widest text-slate-300 uppercase">Badge Alternant</span>
               </div>
 
-              <div class="py-5 text-center space-y-3">
-                <div class="inline-flex items-center bg-slate-900 rounded-xl px-4 py-2 shadow-sm">
-                  <span class="font-black text-white text-2xl tracking-tighter">france</span>
-                  <div class="w-3 h-3 rounded-full bg-ft-red mx-1.5"></div>
-                  <span class="font-extrabold text-ft-orange text-xl">.t</span>
-                  <span class="font-extrabold text-ft-blue text-xl">v</span>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900">Apprenti Support MOA SIG</h3>
-                <p class="text-xs text-slate-500">Direction des Systèmes d'Information de Gestion</p>
-              </div>
+              <!-- Card Body -->
+              <div class="p-6 space-y-5">
+                <div class="flex items-center gap-4">
+                  <!-- Custom Illustrated Avatar Monogram -->
+                  <div class="w-20 h-20 rounded-2xl bg-paper-100 border-2 border-slate-900 flex flex-col items-center justify-center flex-shrink-0 relative overflow-hidden">
+                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                      <rect width="80" height="80" fill="#F3F1EC"/>
+                      <circle cx="40" cy="30" r="14" fill="#0f172a"/>
+                      <path d="M 16 74 C 16 54, 64 54, 64 74 Z" fill="#0f172a"/>
+                      <rect x="0" y="74" width="20" height="6" fill="#E8001C"/>
+                      <rect x="20" y="74" width="20" height="6" fill="#F5A623"/>
+                      <rect x="40" y="74" width="20" height="6" fill="#00AEEF"/>
+                      <rect x="60" y="74" width="20" height="6" fill="#00A550"/>
+                    </svg>
+                  </div>
 
-              <div class="space-y-2 text-xs text-slate-600 pt-3 border-t border-slate-100">
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                  <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-800"></i> Période</span>
-                  <span class="font-bold text-slate-900">Sept. 2025 – Août 2027</span>
+                  <div class="space-y-1">
+                    <span class="inline-block px-2 py-0.5 rounded bg-ft-red/10 text-ft-red font-mono text-[10px] font-bold uppercase">
+                      Direction MOA SIG
+                    </span>
+                    <h3 class="text-xl font-extrabold text-slate-900 leading-tight">Alan BOUDEKAK</h3>
+                    <p class="text-xs font-medium text-slate-600">Support Applicatif &amp; SI Finance</p>
+                  </div>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
-                  <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="building" class="w-3.5 h-3.5 text-slate-800"></i> Secteur</span>
-                  <span class="font-bold text-slate-900">Audiovisuel Public</span>
+
+                <!-- Badge Metadata -->
+                <div class="bg-paper-50 p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Contrat :</span>
+                    <span class="font-bold text-slate-900">Apprentissage (24 mois)</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Période :</span>
+                    <span class="font-bold text-slate-900">Sept. 2025 – Août 2027</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Site :</span>
+                    <span class="font-bold text-slate-900">Siège Paris / Esplanade H. de France</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Rythme :</span>
+                    <span class="font-bold text-brand-700">3j Entreprise / 2j H3 Hitema</span>
+                  </div>
                 </div>
-                <div class="flex justify-between py-1">
-                  <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="repeat" class="w-3.5 h-3.5 text-slate-800"></i> Rythme</span>
-                  <span class="font-bold text-brand-600">3j Entreprise / 2j École</span>
+
+                <!-- Realistic Barcode Footer -->
+                <div class="pt-2 border-t border-dashed border-slate-300 flex items-center justify-between">
+                  <div class="font-mono text-[10px] text-slate-400">
+                    ID: FTV-SIG-2025-AB
+                  </div>
+                  <svg viewBox="0 0 120 24" class="h-6 w-28 text-slate-800" fill="currentColor">
+                    <rect x="0" y="0" width="2" height="24"/>
+                    <rect x="4" y="0" width="4" height="24"/>
+                    <rect x="11" y="0" width="1" height="24"/>
+                    <rect x="15" y="0" width="3" height="24"/>
+                    <rect x="21" y="0" width="2" height="24"/>
+                    <rect x="26" y="0" width="5" height="24"/>
+                    <rect x="34" y="0" width="2" height="24"/>
+                    <rect x="39" y="0" width="1" height="24"/>
+                    <rect x="43" y="0" width="3" height="24"/>
+                    <rect x="49" y="0" width="2" height="24"/>
+                    <rect x="54" y="0" width="4" height="24"/>
+                    <rect x="61" y="0" width="1" height="24"/>
+                    <rect x="65" y="0" width="3" height="24"/>
+                    <rect x="71" y="0" width="2" height="24"/>
+                    <rect x="76" y="0" width="4" height="24"/>
+                    <rect x="83" y="0" width="2" height="24"/>
+                    <rect x="88" y="0" width="1" height="24"/>
+                    <rect x="92" y="0" width="4" height="24"/>
+                    <rect x="99" y="0" width="2" height="24"/>
+                    <rect x="104" y="0" width="3" height="24"/>
+                    <rect x="110" y="0" width="2" height="24"/>
+                    <rect x="115" y="0" width="4" height="24"/>
+                  </svg>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
 
-            <div class="bg-white p-5 rounded-2xl border-l-4 border-l-brand-500 border border-slate-200 shadow-sm space-y-2">
-              <span class="text-[10px] font-mono tracking-wider uppercase text-brand-700 font-bold block">FORMATION EN COURS</span>
-              <h4 class="text-sm font-bold text-slate-900">BTS SIO option SISR</h4>
-              <p class="text-xs text-slate-500">H3 Hitema, Paris (2025 - 2027)</p>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Solutions d'Infrastructure, Systèmes et Réseaux. Unités U5 (Support &amp; Services), U6 (Administration Réseau), U7 (Cybersécurité).
+        <!-- Key Figures Row (+800 tickets in 1 year) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="editorial-card p-6 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center flex-shrink-0">
+              <i data-lucide="ticket" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-3xl font-extrabold text-slate-900 font-mono">+800</div>
+              <div class="text-xs text-slate-500 font-medium">Tickets résolus en 1 an</div>
+            </div>
+          </div>
+
+          <div class="editorial-card p-6 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-3xl font-extrabold text-slate-900 font-mono">4 outils</div>
+              <div class="text-xs text-slate-500 font-medium">SI Finance &amp; RH administrés</div>
+            </div>
+          </div>
+
+          <div class="editorial-card p-6 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center flex-shrink-0">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-3xl font-extrabold text-slate-900 font-mono">&lt; 24h</div>
+              <div class="text-xs text-slate-500 font-medium">Délai moyen de prise en charge</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Visual Banner: Broadcast & Infrastructure Environment -->
+        <div class="editorial-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-5 relative min-h-[220px] bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x500/0f172a/ffffff?text=Infrastructure+%26+SI+France+TV';"
+              alt="Infrastructure serveurs et réseaux"
+              class="w-full h-full object-cover opacity-85"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex items-end p-5">
+              <span class="text-xs font-mono text-white bg-slate-900/80 backdrop-blur-sm px-3 py-1 rounded-lg border border-white/15">
+                Support Applicatif &amp; Réseaux SISR
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="tv" class="w-5 h-5 text-ft-red"></i> Au service des équipes du Groupe France Télévisions
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Les rédactions, équipes de tournage et services administratifs des chaînes du groupe s'appuient chaque jour sur la disponibilité des outils de gestion financière pour leurs déplacements, commandes et clôtures budgétaires.
               </p>
             </div>
-          </div>
-        </div>
 
-        <!-- Metrics (+800 tickets in 1 year) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
-            <div class="text-4xl font-black text-slate-900 font-mono">+800</div>
-            <div class="text-xs text-slate-500 font-medium mt-1">Tickets &amp; Incidents traités en 1 an</div>
-          </div>
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
-            <div class="text-4xl font-black text-emerald-600 font-mono">4</div>
-            <div class="text-xs text-slate-500 font-medium mt-1">Applications Finance gérées</div>
-          </div>
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
-            <div class="text-4xl font-black text-brand-600 font-mono">&lt; 24h</div>
-            <div class="text-xs text-slate-500 font-medium mt-1">Délai moyen de résolution SLA</div>
-          </div>
-        </div>
-
-        <!-- France Télévisions Ecosystem -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="tv" class="w-4 h-4 text-ft-red"></i> Périmètre du Groupe France Télévisions
-            </h3>
-            <p class="text-xs text-slate-500">Les antennes nationales, régionales et ultramarines accompagnées par les services centraux</p>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-red text-center space-y-1.5">
-              <div class="w-9 h-9 rounded-full bg-ft-red/10 text-ft-red font-black text-xs flex items-center justify-center mx-auto">F2</div>
-              <div class="text-xs font-bold text-slate-900">France 2</div>
-              <div class="text-[10px] text-slate-500">Nationale</div>
-            </div>
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-blue text-center space-y-1.5">
-              <div class="w-9 h-9 rounded-full bg-ft-blue/10 text-ft-blue font-black text-xs flex items-center justify-center mx-auto">F3</div>
-              <div class="text-xs font-bold text-slate-900">France 3</div>
-              <div class="text-[10px] text-slate-500">Régionale</div>
-            </div>
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-purple text-center space-y-1.5">
-              <div class="w-9 h-9 rounded-full bg-ft-purple/10 text-ft-purple font-black text-xs flex items-center justify-center mx-auto">F4</div>
-              <div class="text-xs font-bold text-slate-900">France 4</div>
-              <div class="text-[10px] text-slate-500">Jeunesse</div>
-            </div>
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-green text-center space-y-1.5">
-              <div class="w-9 h-9 rounded-full bg-ft-green/10 text-ft-green font-black text-xs flex items-center justify-center mx-auto">F5</div>
-              <div class="text-xs font-bold text-slate-900">France 5</div>
-              <div class="text-[10px] text-slate-500">Culture</div>
-            </div>
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-orange text-center space-y-1.5">
-              <div class="w-9 h-9 rounded-full bg-ft-orange/10 text-ft-orange font-black text-xs flex items-center justify-center mx-auto">FI</div>
-              <div class="text-xs font-bold text-slate-900">France Info</div>
-              <div class="text-[10px] text-slate-500">Info 24h/24</div>
-            </div>
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 border-t-2 border-t-brand-500 text-center space-y-1.5">
-              <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-black text-xs flex items-center justify-center mx-auto">OM</div>
-              <div class="text-xs font-bold text-slate-900">Outre-mer</div>
-              <div class="text-[10px] text-slate-500">La 1ère</div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+              <div class="bg-paper-50 p-2.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-red text-center">
+                <span class="font-black text-ft-red text-xs block">F2</span>
+                <span class="text-[10px] font-bold text-slate-800">France 2</span>
+              </div>
+              <div class="bg-paper-50 p-2.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-blue text-center">
+                <span class="font-black text-ft-blue text-xs block">F3</span>
+                <span class="text-[10px] font-bold text-slate-800">France 3</span>
+              </div>
+              <div class="bg-paper-50 p-2.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-purple text-center">
+                <span class="font-black text-ft-purple text-xs block">F4</span>
+                <span class="text-[10px] font-bold text-slate-800">France 4</span>
+              </div>
+              <div class="bg-paper-50 p-2.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-green text-center">
+                <span class="font-black text-ft-green text-xs block">F5</span>
+                <span class="text-[10px] font-bold text-slate-800">France 5</span>
+              </div>
+              <div class="bg-paper-50 p-2.5 rounded-xl border border-slate-200 border-t-2 border-t-ft-orange text-center">
+                <span class="font-black text-ft-orange text-xs block">FI</span>
+                <span class="text-[10px] font-bold text-slate-800">France Info</span>
+              </div>
+              <div class="bg-paper-50 p-2.5 rounded-xl border border-slate-200 border-t-2 border-t-brand-600 text-center">
+                <span class="font-black text-brand-600 text-xs block">1ère</span>
+                <span class="text-[10px] font-bold text-slate-800">Outre-mer</span>
+              </div>
             </div>
           </div>
         </div>
@@ -434,13 +541,15 @@
       <div id="tab-experience" class="tab-pane space-y-6">
         <div class="space-y-3">
           <!-- Accordion 1: France TV -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div onclick="toggleAccordion('exp-1')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
-              <div class="flex items-center gap-3">
-                <span class="w-3 h-3 rounded-full bg-emerald-500 pulse-dot flex-shrink-0"></span>
+          <div class="editorial-card rounded-2xl overflow-hidden">
+            <div onclick="toggleAccordion('exp-1')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-paper-50 transition-colors">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-black text-xs flex items-center justify-center flex-shrink-0">
+                  ft.v
+                </div>
                 <div>
                   <h3 class="text-base font-bold text-slate-900">France Télévisions</h3>
-                  <p class="text-xs font-mono font-bold text-brand-600">Alternant Support MOA SIG</p>
+                  <p class="text-xs font-mono font-bold text-brand-700">Alternant Support MOA SIG</p>
                 </div>
               </div>
               <div class="flex items-center gap-4">
@@ -448,28 +557,30 @@
                 <i id="icon-exp-1" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform" style="transform: rotate(180deg);"></i>
               </div>
             </div>
-            <div id="exp-1" class="px-5 pb-5 pt-2 border-t border-slate-100 space-y-3">
+            <div id="exp-1" class="px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-full bg-ft-red text-white text-[10px] font-bold">Poste Actuel</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Ariane CLOUD</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">SAP Concur</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">AlixNow / ServiceNow</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-medium">Cegedim</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-paper-100 text-slate-800 text-[10px] font-medium border border-slate-200">Ariane CLOUD</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-paper-100 text-slate-800 text-[10px] font-medium border border-slate-200">SAP Concur</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-paper-100 text-slate-800 text-[10px] font-medium border border-slate-200">AlixNow / ServiceNow</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-paper-100 text-slate-800 text-[10px] font-medium border border-slate-200">Cegedim</span>
               </div>
               <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
                 <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span><strong>Gestion des incidents :</strong> Prise en charge, qualification et résolution de plus de 800 tickets de niveaux 1 et 2 via ServiceNow / AlixNow.</span></li>
-                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span><strong>Administration applicative :</strong> Support utilisateur expert et gestion des droits (IAM) sur les solutions métiers Ariane CLOUD et SAP Concur.</span></li>
-                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span><strong>Rédaction documentaire :</strong> Élaboration de guides d'utilisation, procédures de dépannage et documentations MOA pour la conduite du changement.</span></li>
-                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span><strong>Suivi de continuité :</strong> Analyse des dysfonctionnements récurrents et coordination avec les équipes techniques pour l'amélioration continue des systèmes.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span><strong>Administration applicative :</strong> Support utilisateur et gestion des droits (IAM) sur les solutions métiers Ariane CLOUD et SAP Concur.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span><strong>Rédaction documentaire :</strong> Élaboration de guides d'utilisation, procédures de dépannage et documentations MOA pour accompagner les utilisateurs.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i> <span><strong>Suivi de continuité :</strong> Analyse des dysfonctionnements récurrents et échange avec les équipes techniques pour fiabiliser les outils.</span></li>
               </ul>
             </div>
           </div>
 
           <!-- Accordion 2: Chanel -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div onclick="toggleAccordion('exp-2')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
-              <div class="flex items-center gap-3">
-                <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+          <div class="editorial-card rounded-2xl overflow-hidden">
+            <div onclick="toggleAccordion('exp-2')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-paper-50 transition-colors">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-paper-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  CH
+                </div>
                 <div>
                   <h3 class="text-base font-bold text-slate-900">Chanel</h3>
                   <p class="text-xs text-slate-500">Hôte d'Accueil VIP</p>
@@ -480,16 +591,18 @@
                 <i id="icon-exp-2" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
               </div>
             </div>
-            <div id="exp-2" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-2">
+            <div id="exp-2" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-2">
               <p class="text-xs sm:text-sm text-slate-600">Accueil de la clientèle internationale, planification des rendez-vous et respect strict des exigences de service haut de gamme au sein de la Maison Chanel.</p>
             </div>
           </div>
 
           <!-- Accordion 3: Bateaux Mouches / Yachts de Paris -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div onclick="toggleAccordion('exp-3')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
-              <div class="flex items-center gap-3">
-                <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+          <div class="editorial-card rounded-2xl overflow-hidden">
+            <div onclick="toggleAccordion('exp-3')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-paper-50 transition-colors">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-paper-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  BM
+                </div>
                 <div>
                   <h3 class="text-base font-bold text-slate-900">Bateaux Mouches / Yachts de Paris</h3>
                   <p class="text-xs text-slate-500">Serveur en événementiel</p>
@@ -500,16 +613,18 @@
                 <i id="icon-exp-3" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
               </div>
             </div>
-            <div id="exp-3" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-2">
-              <p class="text-xs sm:text-sm text-slate-600">Gestion du service en salle, accueil des clients et coordination en équipe sous forte affluence lors de réceptions privées.</p>
+            <div id="exp-3" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-2">
+              <p class="text-xs sm:text-sm text-slate-600">Gestion du service en salle, accueil des clients et coordination en équipe sous forte affluence lors d'événements et croisières.</p>
             </div>
           </div>
 
           <!-- Accordion 4: Amazon -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div onclick="toggleAccordion('exp-4')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
-              <div class="flex items-center gap-3">
-                <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+          <div class="editorial-card rounded-2xl overflow-hidden">
+            <div onclick="toggleAccordion('exp-4')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-paper-50 transition-colors">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-paper-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  AMZ
+                </div>
                 <div>
                   <h3 class="text-base font-bold text-slate-900">Amazon</h3>
                   <p class="text-xs text-slate-500">Préparateur de commande (CDD)</p>
@@ -520,16 +635,18 @@
                 <i id="icon-exp-4" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
               </div>
             </div>
-            <div id="exp-4" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-2">
+            <div id="exp-4" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-2">
               <p class="text-xs sm:text-sm text-slate-600">Gestion des flux logistiques, picking et conditionnement des marchandises en entrepôt automatisé sous objectifs de qualité.</p>
             </div>
           </div>
 
           <!-- Accordion 5: La Poste -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div onclick="toggleAccordion('exp-5')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
-              <div class="flex items-center gap-3">
-                <span class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></span>
+          <div class="editorial-card rounded-2xl overflow-hidden">
+            <div onclick="toggleAccordion('exp-5')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-paper-50 transition-colors">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-paper-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  LP
+                </div>
                 <div>
                   <h3 class="text-base font-bold text-slate-900">La Poste</h3>
                   <p class="text-xs text-slate-500">Chargé de Clientèle</p>
@@ -540,7 +657,7 @@
                 <i id="icon-exp-5" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
               </div>
             </div>
-            <div id="exp-5" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-2">
+            <div id="exp-5" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-2">
               <p class="text-xs sm:text-sm text-slate-600">Conseil client, gestion des flux, réapprovisionnement et orientation vers les interlocuteurs spécialisés.</p>
             </div>
           </div>
@@ -548,13 +665,13 @@
       </div>
 
       <!-- ========================================== -->
-      <!-- 3. ENTREPRISE (REORGANISÉ & ÉPURÉ) -->
+      <!-- 3. ENTREPRISE (AVEC PHOTO & SCHÉMA DES FLUX SI) -->
       <!-- ========================================== -->
       <div id="tab-entreprise" class="tab-pane space-y-8">
         
-        <!-- Top Overview Banner -->
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8 space-y-4">
+        <!-- Top Overview Banner with Editorial Photo -->
+        <div class="editorial-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-4 flex flex-col justify-center">
             <div class="flex flex-wrap items-center gap-3">
               <div class="inline-flex items-center bg-slate-900 rounded-xl px-4 py-2 shadow-sm">
                 <span class="font-black text-white text-xl tracking-tighter">france</span>
@@ -562,7 +679,7 @@
                 <span class="font-extrabold text-ft-orange text-lg">.t</span>
                 <span class="font-extrabold text-ft-blue text-lg">v</span>
               </div>
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-bold">
+              <span class="px-3 py-1 rounded-full bg-paper-100 text-slate-800 border border-slate-200 text-xs font-mono font-bold">
                 Direction MOA SIG • SI Finance
               </span>
             </div>
@@ -571,35 +688,50 @@
               Maîtrise d'Ouvrage des Systèmes d'Information de Gestion
             </h2>
             <p class="text-slate-600 text-sm leading-relaxed">
-              Premier groupe audiovisuel public français, France Télévisions s'appuie sur un système d'information financier critique pour piloter ses budgets, ses achats et les déplacements de milliers de collaborateurs. Au sein de l'équipe <strong class="text-slate-900">Support MOA SIG</strong>, j'assure le lien opérationnel entre les utilisateurs métiers (comptables, acheteurs, gestionnaires) et les équipes techniques.
+              Premier groupe audiovisuel public français, France Télévisions s'appuie sur un système d'information financier centralisé pour piloter ses budgets, ses commandes d'achats et les déplacements de ses équipes. Au sein du <strong class="text-slate-900">Support MOA SIG</strong>, j'interviens comme point de contact privilégié entre les utilisateurs métiers et les équipes techniques.
             </p>
+
+            <!-- Compact Stats Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+              <div class="bg-paper-50 p-3 rounded-xl border border-slate-200 text-center">
+                <span class="text-xl font-black text-slate-900 font-mono">+800</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Tickets / an</span>
+              </div>
+              <div class="bg-paper-50 p-3 rounded-xl border border-slate-200 text-center">
+                <span class="text-xl font-black text-brand-600 font-mono">&lt; 24h</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Réactivité SLA</span>
+              </div>
+              <div class="bg-paper-50 p-3 rounded-xl border border-slate-200 text-center">
+                <span class="text-xl font-black text-emerald-600 font-mono">N1 / N2</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Support dédié</span>
+              </div>
+              <div class="bg-paper-50 p-3 rounded-xl border border-slate-200 text-center">
+                <span class="text-xl font-black text-ft-red font-mono">100%</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Continuité Finance</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Key Organization Figures -->
-          <div class="lg:col-span-4 grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
-              <span class="text-2xl font-black text-slate-900 font-mono">+800</span>
-              <span class="block text-[11px] text-slate-500 mt-0.5">Tickets traités / an</span>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
-              <span class="text-2xl font-black text-brand-600 font-mono">&lt; 24h</span>
-              <span class="block text-[11px] text-slate-500 mt-0.5">Réactivité SLA</span>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
-              <span class="text-2xl font-black text-emerald-600 font-mono">N1 / N2</span>
-              <span class="block text-[11px] text-slate-500 mt-0.5">Niveaux de support</span>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
-              <span class="text-2xl font-black text-ft-red font-mono">100%</span>
-              <span class="block text-[11px] text-slate-500 mt-0.5">Continuité Finance</span>
+          <div class="lg:col-span-5 relative min-h-[240px] bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f172a/ffffff?text=France+Televisions+Paris';"
+              alt="Espace de travail moderne à Paris"
+              class="w-full h-full object-cover opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-5">
+              <div class="text-white text-xs">
+                <span class="font-bold block">Siège du Groupe — Paris 15e</span>
+                <span class="text-slate-300 text-[11px]">Direction des Systèmes d'Information de Gestion</span>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- 3 Core Mission Pillars -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 border-t-4 border-t-brand-600 shadow-sm space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+          <div class="editorial-card p-6 rounded-2xl border-t-4 border-t-ft-blue space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-brand-600 flex items-center justify-center">
               <i data-lucide="user-check" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-bold text-slate-900">1. Gestion des Identités (IAM)</h3>
@@ -608,17 +740,17 @@
             </p>
           </div>
 
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-600 shadow-sm space-y-3">
+          <div class="editorial-card p-6 rounded-2xl border-t-4 border-t-ft-green space-y-3">
             <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <i data-lucide="headphones" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-bold text-slate-900">2. Support Applicatif &amp; Ticketing</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Qualification, diagnostic et résolution de plus de 800 tickets par an via AlixNow / ServiceNow. Rédaction de guides utilisateurs et fiches réflexes pour réduire la récurrence des incidents.
+              Qualification, diagnostic et résolution de plus de 800 tickets par an via AlixNow / ServiceNow. Rédaction de guides utilisateurs et fiches réflexes pour faciliter la prise en main.
             </p>
           </div>
 
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 border-t-4 border-t-ft-orange shadow-sm space-y-3">
+          <div class="editorial-card p-6 rounded-2xl border-t-4 border-t-ft-orange space-y-3">
             <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
               <i data-lucide="landmark" class="w-5 h-5"></i>
             </div>
@@ -629,35 +761,97 @@
           </div>
         </div>
 
+        <!-- Custom SVG Architecture Diagram: How the SI Finance Tools Interact -->
+        <div class="editorial-card p-6 sm:p-8 rounded-3xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Cartographie des Flux du SI Finance</h3>
+              <p class="text-xs text-slate-500">Interaction entre le référentiel RH, l'ERP financier, les notes de frais et l'outil de ticketing</p>
+            </div>
+            <span class="text-[11px] font-mono bg-paper-100 text-slate-700 px-3 py-1 rounded-lg border border-slate-200">Périmètre MOA SIG</span>
+          </div>
+
+          <div class="w-full overflow-x-auto bg-paper-50 rounded-2xl border border-slate-200 p-4">
+            <svg viewBox="0 0 860 220" class="w-full min-w-[680px] h-auto select-none">
+              <!-- Connecting Arrows -->
+              <path d="M 190 110 L 285 110" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-dark)"/>
+              <path d="M 485 95 L 580 65" stroke="#0284c7" stroke-width="2" stroke-dasharray="4"/>
+              <path d="M 485 125 L 580 155" stroke="#059669" stroke-width="2" stroke-dasharray="4"/>
+
+              <defs>
+                <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                </marker>
+              </defs>
+
+              <!-- Node 1: Cegedim (RH) -->
+              <g transform="translate(20, 65)">
+                <rect width="170" height="90" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect width="170" height="6" rx="3" fill="#9B2D86"/>
+                <text x="85" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Cegedim (RH)</text>
+                <text x="85" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b">Entrées, sorties &amp;</text>
+                <text x="85" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b">affectations agents</text>
+              </g>
+
+              <!-- Label sync -->
+              <text x="238" y="98" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#475569">Sync IAM</text>
+
+              <!-- Node 2: Ariane Cloud (Core ERP) -->
+              <g transform="translate(290, 55)">
+                <rect width="195" height="110" rx="16" fill="#0f172a"/>
+                <text x="97" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Ariane CLOUD</text>
+                <text x="97" y="52" text-anchor="middle" font-family="monospace" font-size="10" fill="#38bdf8">Oracle ERP Cloud</text>
+                <text x="97" y="75" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#cbd5e1">Comptabilité, Achats,</text>
+                <text x="97" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#cbd5e1">RIB &amp; Clôtures mensuelles</text>
+              </g>
+
+              <!-- Node 3: SAP Concur -->
+              <g transform="translate(585, 20)">
+                <rect width="245" height="78" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="122" y="28" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">SAP Concur</text>
+                <text x="122" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Ordres de mission, notes de frais</text>
+                <text x="122" y="60" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">&amp; factures dissociées</text>
+              </g>
+
+              <!-- Node 4: AlixNow / ServiceNow -->
+              <g transform="translate(585, 118)">
+                <rect width="245" height="78" rx="14" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+                <text x="122" y="28" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#0f172a">AlixNow / ServiceNow</text>
+                <text x="122" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Portail ITSM • +800 tickets / an</text>
+                <text x="122" y="60" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#059669" font-weight="bold">Support N1/N2 &amp; Guides MOA</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
         <!-- Interactive App Switcher Widget -->
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="editorial-card p-6 sm:p-8 rounded-3xl space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg font-bold text-slate-900">Écosystème Applicatif de la MOA SIG</h3>
-              <p class="text-xs text-slate-500">Sélectionnez un outil pour consulter le détail de mes interventions quotidiennes</p>
+              <h3 class="text-lg font-bold text-slate-900">Détail de mes interventions par outil</h3>
+              <p class="text-xs text-slate-500">Cliquez sur une application pour voir mes tâches concrètes</p>
             </div>
-            <span class="text-[11px] font-mono text-slate-400">5 outils administrés</span>
           </div>
 
           <div class="flex flex-wrap gap-2">
             <button id="tool-btn-ariane" onclick="switchTool('ariane')" class="tool-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm border border-slate-900 flex items-center gap-2 transition-all">
               <i data-lucide="database" class="w-4 h-4"></i> Ariane Cloud
             </button>
-            <button id="tool-btn-concur" onclick="switchTool('concur')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+            <button id="tool-btn-concur" onclick="switchTool('concur')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 flex items-center gap-2 transition-all">
               <i data-lucide="receipt" class="w-4 h-4"></i> SAP Concur
             </button>
-            <button id="tool-btn-alix" onclick="switchTool('alix')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+            <button id="tool-btn-alix" onclick="switchTool('alix')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 flex items-center gap-2 transition-all">
               <i data-lucide="life-buoy" class="w-4 h-4"></i> AlixNow / ServiceNow
             </button>
-            <button id="tool-btn-cegedim" onclick="switchTool('cegedim')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+            <button id="tool-btn-cegedim" onclick="switchTool('cegedim')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 flex items-center gap-2 transition-all">
               <i data-lucide="users" class="w-4 h-4"></i> Cegedim
             </button>
-            <button id="tool-btn-excel" onclick="switchTool('excel')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all">
+            <button id="tool-btn-excel" onclick="switchTool('excel')" class="tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 flex items-center gap-2 transition-all">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Excel &amp; Automatisation
             </button>
           </div>
 
-          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+          <div class="bg-paper-50 p-6 rounded-2xl border border-slate-200">
             <div id="tool-panel-ariane" class="tool-panel space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h4 class="text-base font-bold text-slate-900">Ariane Cloud (Oracle ERP Cloud)</h4>
@@ -736,49 +930,66 @@
       <div id="tab-ecole" class="tab-pane space-y-8">
         
         <!-- Featured Current Formation: H3 Hitema Paris -->
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 border-l-4 border-l-brand-600 shadow-sm space-y-6">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-50 text-brand-700 font-mono text-xs font-bold">
-                FORMATION ACTUELLE • 2025 – 2027
+        <div class="editorial-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-8 p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-50 text-brand-700 font-mono text-xs font-bold">
+                  FORMATION ACTUELLE • 2025 – 2027
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">H3 Hitema — Paris</h2>
+                <p class="text-sm font-bold text-brand-600">BTS Services Informatiques aux Organisations (SIO) — Option SISR</p>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">H3 Hitema — Paris</h2>
-              <p class="text-sm font-bold text-brand-600">BTS Services Informatiques aux Organisations (SIO) — Option SISR</p>
+
+              <!-- Alternance Rhythm Badge -->
+              <div class="flex items-center gap-3 bg-paper-50 p-3 rounded-2xl border border-slate-200">
+                <div class="text-center px-3 border-r border-slate-200">
+                  <span class="block text-lg font-black text-slate-900 font-mono">3 jours</span>
+                  <span class="text-[10px] text-slate-500">France Télévisions</span>
+                </div>
+                <div class="text-center px-3">
+                  <span class="block text-lg font-black text-brand-600 font-mono">2 jours</span>
+                  <span class="text-[10px] text-slate-500">H3 Hitema Paris</span>
+                </div>
+              </div>
             </div>
 
-            <!-- Alternance Rhythm Badge -->
-            <div class="flex items-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-              <div class="text-center px-3 border-r border-slate-200">
-                <span class="block text-xl font-black text-slate-900 font-mono">3 jours</span>
-                <span class="text-[11px] text-slate-500">France Télévisions</span>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              L'option <strong class="text-slate-900">SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</strong> prépare à l'installation, l'administration et la sécurisation des équipements réseaux et des serveurs d'entreprise, tout en assurant le support et la continuité de service auprès des utilisateurs.
+            </p>
+
+            <!-- SISR Modules Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+              <div class="bg-paper-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-white border border-brand-200 px-2 py-0.5 rounded">BLOC 1 • SUPPORT</span>
+                <h4 class="text-sm font-bold text-slate-900">Parc &amp; ITSM (GLPI)</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Ticketing, inventaire des actifs matériels/logiciels et gestion des habilitations.</p>
               </div>
-              <div class="text-center px-3">
-                <span class="block text-xl font-black text-brand-600 font-mono">2 jours</span>
-                <span class="text-[11px] text-slate-500">H3 Hitema Paris</span>
+              <div class="bg-paper-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-white border border-brand-200 px-2 py-0.5 rounded">BLOC 2 • INFRA</span>
+                <h4 class="text-sm font-bold text-slate-900">Windows, Linux &amp; Cisco</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Active Directory (GPO, DNS/DHCP), Debian, VLANs, OSPF et découpage VLSM.</p>
+              </div>
+              <div class="bg-paper-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-brand-700 bg-white border border-brand-200 px-2 py-0.5 rounded">BLOC 3 • CYBER</span>
+                <h4 class="text-sm font-bold text-slate-900">Pare-feu &amp; DMZ</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Filtrage pfSense, isolation DMZ, tunnels VPN et bonnes pratiques ANSSI.</p>
               </div>
             </div>
           </div>
 
-          <p class="text-sm text-slate-600 leading-relaxed">
-            L'option <strong class="text-slate-900">SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</strong> forme des techniciens supérieurs capables d'installer, configurer, administrer et sécuriser les équipements réseaux et les serveurs d'une organisation, tout en assurant le support et la continuité de service auprès des utilisateurs.
-          </p>
-
-          <!-- SISR Modules Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
-              <span class="text-[10px] font-mono font-bold text-brand-700 bg-white border border-brand-200 px-2.5 py-1 rounded">BLOC 1 • SUPPORT &amp; PATRIMOINE</span>
-              <h4 class="text-sm font-bold text-slate-900">Gestion de Parc &amp; ITSM (GLPI)</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">Déploiement de solutions de ticketing, inventaire des actifs matériels/logiciels et gestion des habilitations.</p>
-            </div>
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
-              <span class="text-[10px] font-mono font-bold text-brand-700 bg-white border border-brand-200 px-2.5 py-1 rounded">BLOC 2 • SYSTÈMES &amp; RÉSEAUX</span>
-              <h4 class="text-sm font-bold text-slate-900">Administration Windows, Linux &amp; Cisco</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">Active Directory (AD DS, GPO, DNS/DHCP), serveurs Linux Debian, VLANs, routage OSPF et segmentation VLSM.</p>
-            </div>
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
-              <span class="text-[10px] font-mono font-bold text-brand-700 bg-white border border-brand-200 px-2.5 py-1 rounded">BLOC 3 • CYBERSÉCURITÉ</span>
-              <h4 class="text-sm font-bold text-slate-900">Protection des Infrastructures</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">Configuration de pare-feu (pfSense), mise en place de zones DMZ, tunnels VPN et application des guides ANSSI.</p>
+          <div class="lg:col-span-4 relative min-h-[220px] bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/ffffff?text=Labo+Reseaux+SISR';"
+              alt="Câblage réseau et switchs en laboratoire"
+              class="w-full h-full object-cover opacity-85"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-5">
+              <div class="text-white text-xs">
+                <span class="font-bold block">Travaux Pratiques &amp; Labo</span>
+                <span class="text-slate-300 text-[11px]">Virtualisation, Switchs Cisco &amp; Serveurs Linux</span>
+              </div>
             </div>
           </div>
         </div>
@@ -791,21 +1002,21 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white p-5 rounded-2xl border-l-4 border-l-slate-700 border border-slate-200 shadow-sm space-y-1.5">
+            <div class="editorial-card p-5 rounded-2xl border-l-4 border-l-slate-800 space-y-1.5">
               <span class="text-[11px] font-mono text-slate-500 font-bold">2023 – 2024</span>
               <h4 class="text-base font-bold text-slate-900">EFREI Paris</h4>
               <p class="text-xs font-semibold text-slate-700">BTS SIO — Option SLAM</p>
               <p class="text-xs text-slate-500 leading-relaxed pt-1">Acquisition des fondamentaux du développement logiciel, bases de données et conception applicative avant spécialisation réseaux.</p>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border-l-4 border-l-slate-500 border border-slate-200 shadow-sm space-y-1.5">
+            <div class="editorial-card p-5 rounded-2xl border-l-4 border-l-slate-600 space-y-1.5">
               <span class="text-[11px] font-mono text-slate-500 font-bold">2022 – 2023</span>
               <h4 class="text-base font-bold text-slate-900">IUT de Montreuil</h4>
               <p class="text-xs font-semibold text-slate-700">BUT Informatique (1ère année)</p>
               <p class="text-xs text-slate-500 leading-relaxed pt-1">Bases algorithmiques, architecture des ordinateurs et structures des systèmes d'information.</p>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border-l-4 border-l-slate-400 border border-slate-200 shadow-sm space-y-1.5">
+            <div class="editorial-card p-5 rounded-2xl border-l-4 border-l-slate-400 space-y-1.5">
               <span class="text-[11px] font-mono text-slate-500 font-bold">2021</span>
               <h4 class="text-base font-bold text-slate-900">Lycée Polyvalent de Cachan</h4>
               <p class="text-xs font-semibold text-slate-700">Baccalauréat STMG — Option SIG</p>
@@ -817,22 +1028,45 @@
       </div>
 
       <!-- ========================================== -->
-      <!-- 5. PROJETS (2 PROJETS COMPLETS + SCHEMA PACKET TRACER FIDÈLE) -->
+      <!-- 5. PROJETS (2 PROJETS COMPLETS + VISUELS TECHNIQUES) -->
       <!-- ========================================== -->
       <div id="tab-projets" class="tab-pane space-y-8">
         
         <!-- PROJET 01 (France TV) -->
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+        <div class="editorial-card p-6 sm:p-8 rounded-3xl space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
-              <span class="text-[11px] font-mono text-brand-600 font-bold uppercase tracking-wider block">PROJET 01 • AUTOMATISATION CRITIQUE (FRANCE TÉLÉVISIONS)</span>
+              <span class="text-[11px] font-mono text-ft-red font-bold uppercase tracking-wider block">PROJET 01 • AUTOMATISATION EN ENTREPRISE (FRANCE TÉLÉVISIONS)</span>
               <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Clôture automatisée de 2 500+ commandes sous 48h</h3>
             </div>
-            <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-mono font-bold">TinyTask &amp; Macro Automation</span>
+            <span class="px-3 py-1.5 rounded-full bg-paper-100 text-slate-800 border border-slate-200 text-xs font-mono font-bold">TinyTask &amp; Macro Automation</span>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-l-ft-red text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-paper-50 border-l-4 border-l-ft-red text-xs sm:text-sm text-slate-700 leading-relaxed">
             <strong class="text-slate-900">Contexte :</strong> Suite à un incident sur l'ERP Ariane Cloud (Oracle), plus de 2 500 commandes d'achats se sont trouvées bloquées. Leur clôture manuelle immédiate était impérative afin d'éviter le blocage de la clôture comptable mensuelle du Groupe.
+          </div>
+
+          <!-- Visual Before / After Automation Workflow Diagram -->
+          <div class="bg-paper-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center text-xs">
+              <div class="md:col-span-5 bg-white p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-ft-red uppercase">Avant • Traitement manuel</span>
+                <div class="font-bold text-slate-900 text-sm">2 500+ commandes unitaires</div>
+                <p class="text-slate-600">Ouverture, vérification et clôture clic par clic dans l'interface web ERP (~45 sec / commande = >30h de saisie continue).</p>
+              </div>
+
+              <div class="md:col-span-1 flex justify-center">
+                <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+              </div>
+
+              <div class="md:col-span-5 bg-white p-4 rounded-xl border border-emerald-300 space-y-1.5">
+                <span class="text-[10px] font-mono font-bold text-emerald-700 uppercase">Après • Macro TinyTask (4 postes)</span>
+                <div class="font-bold text-slate-900 text-sm">Exécution parallèle en 6 heures</div>
+                <p class="text-slate-600">Enregistrement d'une séquence déterministe déployée sur 4 postes de l'équipe avec contrôle de cohérence final.</p>
+              </div>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
@@ -863,17 +1097,17 @@
         </div>
 
         <!-- PROJET 02 (Mission Cloisonnement — Segmenter le réseau d'une PME) -->
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="editorial-card p-6 sm:p-8 rounded-3xl space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
               <span class="text-[11px] font-mono text-brand-600 font-bold uppercase tracking-wider block">PROJET 02 • INFRASTRUCTURE RÉSEAU &amp; SÉCURITÉ (H3 HITEMA)</span>
               <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Mission Cloisonnement — Segmenter le réseau d'une PME</h3>
             </div>
-            <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-mono font-bold">Cisco Packet Tracer • VLSM • DMZ</span>
+            <span class="px-3 py-1.5 rounded-full bg-paper-100 text-slate-800 border border-slate-200 text-xs font-mono font-bold">Cisco Packet Tracer • VLSM • DMZ</span>
           </div>
 
           <!-- Contexte -->
-          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-l-brand-600 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-paper-50 border-l-4 border-l-brand-600 text-xs sm:text-sm text-slate-700 leading-relaxed">
             Une entreprise fictive dispose d'un réseau à plat (<code class="font-mono text-brand-700 font-bold">131.129.0.0/16</code>) regroupant indistinctement serveurs, salariés et clients. Ce réseau unique génère des problèmes de congestion, de conflits d'adresses IP et surtout des failles de sécurité importantes. <strong class="text-slate-900">L'objectif :</strong> diviser ce réseau en 5 sous-réseaux distincts et les interconnecter via 3 routeurs, tout en isolant les serveurs dans une zone DMZ.
           </div>
 
@@ -883,19 +1117,19 @@
               <i data-lucide="shield-alert" class="w-4 h-4 text-ft-red"></i> Problématique
             </h4>
             <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-700">
-              <li class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
+              <li class="bg-paper-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                 <span class="text-ft-red font-bold">•</span>
                 <span>Réseau à plat sans segmentation : tous les postes (serveurs, clients, salariés) dans le même domaine de broadcast</span>
               </li>
-              <li class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
+              <li class="bg-paper-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                 <span class="text-ft-red font-bold">•</span>
                 <span>Risques de sécurité majeurs : pas d'isolation entre les services critiques (serveurs) et les utilisateurs</span>
               </li>
-              <li class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
+              <li class="bg-paper-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                 <span class="text-ft-red font-bold">•</span>
                 <span>Conflits d'adressage IP et congestion réseau croissante</span>
               </li>
-              <li class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
+              <li class="bg-paper-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                 <span class="text-ft-red font-bold">•</span>
                 <span>Absence de DMZ exposant les serveurs directement au réseau interne</span>
               </li>
@@ -908,19 +1142,19 @@
               <i data-lucide="list-checks" class="w-4 h-4 text-brand-600"></i> Étapes de réalisation
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="bg-paper-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
                 <span class="font-mono text-brand-600 font-bold block">Étape 1 — Adressage VLSM</span>
                 <p class="text-slate-600 leading-relaxed">Calcul des masques de sous-réseau adaptés pour 6 sous-réseaux — Direction, Comptabilité, Clients, Secrétariat, Informatique, et DMZ (<code class="font-mono text-slate-900">131.129.160.0/19</code>).</p>
               </div>
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="bg-paper-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
                 <span class="font-mono text-brand-600 font-bold block">Étape 2 — Maquette Cisco Packet Tracer</span>
                 <p class="text-slate-600 leading-relaxed">Réalisation de la topologie avec 5 switchs Cisco 2960 et 3 routeurs, attribution des adresses IP statiques, configuration des interfaces et des tables de routage.</p>
               </div>
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="bg-paper-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
                 <span class="font-mono text-brand-600 font-bold block">Étape 3 — Zone DMZ</span>
                 <p class="text-slate-600 leading-relaxed">Isolation du serveur (<code class="font-mono text-slate-900">Server0</code>) dans un segment dédié (<code class="font-mono text-slate-900">131.129.160.0/19</code>), accessible uniquement via le routeur de bordure — aucun accès direct depuis le réseau interne.</p>
               </div>
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="bg-paper-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
                 <span class="font-mono text-brand-600 font-bold block">Étape 4 — Recette</span>
                 <p class="text-slate-600 leading-relaxed">Validation par commandes <code class="font-mono text-slate-900">ping</code>, <code class="font-mono text-slate-900">tracert</code> et <code class="font-mono text-slate-900">traceroute</code> entre tous les sous-réseaux. Tous les postes communiquent via les routeurs. DMZ correctement isolée.</p>
               </div>
@@ -928,12 +1162,12 @@
           </div>
 
           <!-- Faithful High-Precision Packet Tracer Topology Diagram -->
-          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-inner space-y-3">
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-mono font-bold text-slate-800 flex items-center gap-2">
                 <i data-lucide="network" class="w-4 h-4 text-brand-600"></i> Topologie Cisco Packet Tracer — Plan d'adressage &amp; Passerelles
               </span>
-              <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md border border-slate-200">
+              <span class="text-[11px] font-mono bg-paper-100 text-slate-700 px-2.5 py-1 rounded-md border border-slate-200">
                 3 Routeurs • 5 Switchs 2960-24TT • 6 Sous-réseaux /19
               </span>
             </div>
@@ -1002,39 +1236,19 @@
                 <text x="905" y="333" font-family="monospace" font-size="11" fill="#dc2626" font-weight="bold">131.129.160.0/19</text>
 
                 <!-- CONNECTIONS (CABLES) -->
-                <!-- Router0 to Switch4 -->
                 <line x1="230" y1="35" x2="230" y2="125" stroke="#1e293b" stroke-width="2"/>
-                <!-- Switch4 to PC4 -->
                 <line x1="245" y1="135" x2="310" y2="195" stroke="#1e293b" stroke-width="2"/>
-                <!-- Switch4 to Router1 -->
                 <line x1="230" y1="145" x2="245" y2="270" stroke="#1e293b" stroke-width="2"/>
-
-                <!-- Router1 to Switch0 (Compta) -->
                 <line x1="230" y1="285" x2="145" y2="395" stroke="#1e293b" stroke-width="2"/>
-                <!-- Switch0 to PC1 -->
                 <line x1="155" y1="408" x2="195" y2="455" stroke="#1e293b" stroke-width="2"/>
-
-                <!-- Router1 to Switch1 (Clients) -->
                 <line x1="255" y1="285" x2="320" y2="395" stroke="#1e293b" stroke-width="2"/>
-                <!-- Switch1 to PC0 -->
                 <line x1="340" y1="408" x2="415" y2="445" stroke="#1e293b" stroke-width="2"/>
-
-                <!-- Switch1 to Router2 (Inter-router link via Clients subnet) -->
                 <line x1="340" y1="395" x2="595" y2="235" stroke="#1e293b" stroke-width="2"/>
-
-                <!-- Router2 to Switch2 (Secretaires) -->
                 <line x1="605" y1="248" x2="605" y2="395" stroke="#1e293b" stroke-width="2"/>
-                <!-- Switch2 to PC2 -->
                 <line x1="605" y1="415" x2="605" y2="495" stroke="#1e293b" stroke-width="2"/>
-
-                <!-- Router2 to Switch3 (Informatiques) -->
                 <line x1="625" y1="225" x2="795" y2="155" stroke="#1e293b" stroke-width="2"/>
-                <!-- Switch3 to PC3 -->
                 <line x1="820" y1="158" x2="935" y2="205" stroke="#1e293b" stroke-width="2"/>
-
-                <!-- Router2 to Switch5 (DMZ) -->
                 <line x1="622" y1="242" x2="755" y2="365" stroke="#dc2626" stroke-width="2"/>
-                <!-- Switch5 to Server0 -->
                 <line x1="780" y1="378" x2="925" y2="455" stroke="#dc2626" stroke-width="2"/>
 
                 <!-- LINK STATUS TRIANGLES (GREEN) -->
@@ -1056,68 +1270,53 @@
                 <polygon points="736,348 730,342 737,339" fill="#10b981"/>
 
                 <!-- NETWORK DEVICES -->
-                <!-- Router 0 (Top) -->
                 <use href="#pt-router" x="230" y="30"/>
                 <text x="256" y="34" font-family="monospace" font-size="10.5" fill="#334155">Gig0/0 : 131.129.31.253</text>
 
-                <!-- Switch 4 (Direction) -->
                 <use href="#pt-switch" x="230" y="135"/>
                 <text x="172" y="152" font-family="monospace" font-size="10" fill="#334155">2960-24TT</text>
                 <text x="185" y="164" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">Switch4</text>
 
-                <!-- PC4 (Direction) -->
                 <use href="#pt-pc" x="315" y="205"/>
                 <text x="298" y="232" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">PC4</text>
 
-                <!-- Router 1 (2911 Center-Left) -->
                 <use href="#pt-router" x="245" y="280"/>
                 <text x="208" y="284" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">2911</text>
 
-                <!-- Switch 0 (Compta) -->
                 <use href="#pt-switch" x="140" y="405"/>
                 <text x="82" y="422" font-family="monospace" font-size="10" fill="#334155">2960-24TT</text>
                 <text x="95" y="434" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">Switch0</text>
 
-                <!-- PC1 (Compta) -->
                 <use href="#pt-pc" x="198" y="465"/>
                 <text x="184" y="492" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">PC1</text>
 
-                <!-- Switch 1 (Clients) -->
                 <use href="#pt-switch" x="325" y="405"/>
                 <text x="298" y="432" font-family="monospace" font-size="10" fill="#334155">2960-24TT</text>
                 <text x="305" y="444" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">Switch1</text>
 
-                <!-- PC0 (Clients) -->
                 <use href="#pt-pc" x="422" y="455"/>
                 <text x="410" y="482" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">PC0</text>
 
-                <!-- Router 2 (2911 Center-Right) -->
                 <use href="#pt-router" x="605" y="230"/>
                 <text x="592" y="264" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">2911</text>
 
-                <!-- Switch 2 (Secretaires) -->
                 <use href="#pt-switch" x="605" y="405"/>
                 <text x="577" y="430" font-family="monospace" font-size="10" fill="#334155">2960-24TT</text>
 
-                <!-- PC2 (Secretaires) -->
                 <use href="#pt-pc" x="605" y="505"/>
                 <text x="593" y="532" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">PC2</text>
 
-                <!-- Switch 3 (Informatiques) -->
                 <use href="#pt-switch" x="805" y="152"/>
                 <text x="778" y="178" font-family="monospace" font-size="10" fill="#334155">2960-24TT</text>
                 <text x="786" y="190" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">Switch3</text>
 
-                <!-- PC3 (Informatiques) -->
                 <use href="#pt-pc" x="945" y="210"/>
                 <text x="933" y="237" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">PC3</text>
 
-                <!-- Switch 5 (DMZ) -->
                 <use href="#pt-switch" x="765" y="375"/>
                 <text x="738" y="401" font-family="monospace" font-size="10" fill="#334155">2960-24TT</text>
                 <text x="746" y="413" font-family="monospace" font-size="10" font-weight="bold" fill="#0f172a">Switch5</text>
 
-                <!-- Server0 (DMZ) -->
                 <use href="#pt-server" x="935" y="462"/>
                 <text x="912" y="500" font-family="monospace" font-size="10.5" font-weight="bold" fill="#b91c1c">Server0</text>
 
@@ -1169,10 +1368,10 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           
           <!-- Certification 1: LPIC-1 (En cours) -->
-          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 border-t-4 border-t-amber-500 shadow-sm space-y-4">
+          <div class="editorial-card p-6 sm:p-8 rounded-3xl border-t-4 border-t-amber-500 space-y-4">
             <div class="flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center flex-shrink-0">
-                <i data-lucide="terminal" class="w-6 h-6"></i>
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="terminal" class="w-7 h-7"></i>
               </div>
               <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-mono font-bold">
                 En cours de préparation
@@ -1189,17 +1388,17 @@
             </p>
 
             <div class="flex flex-wrap gap-2 pt-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Linux Debian</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Shell &amp; Bash</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Administration Système</span>
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 text-slate-700 text-xs font-medium border border-slate-200">Linux Debian</span>
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 text-slate-700 text-xs font-medium border border-slate-200">Shell &amp; Bash</span>
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 text-slate-700 text-xs font-medium border border-slate-200">Administration Système</span>
             </div>
           </div>
 
           <!-- Certification 2: CCNA Introduction to Networks -->
-          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 border-t-4 border-t-brand-600 shadow-sm space-y-4">
+          <div class="editorial-card p-6 sm:p-8 rounded-3xl border-t-4 border-t-brand-600 space-y-4">
             <div class="flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 border border-brand-200 flex items-center justify-center flex-shrink-0">
-                <i data-lucide="network" class="w-6 h-6"></i>
+              <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 border border-brand-200 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="network" class="w-7 h-7"></i>
               </div>
               <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-mono font-bold">
                 Validée
@@ -1216,9 +1415,9 @@
             </p>
 
             <div class="flex flex-wrap gap-2 pt-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Cisco IOS</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">IPv4 / IPv6 &amp; VLSM</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Switching &amp; Routing</span>
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 text-slate-700 text-xs font-medium border border-slate-200">Cisco IOS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 text-slate-700 text-xs font-medium border border-slate-200">IPv4 / IPv6 &amp; VLSM</span>
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 text-slate-700 text-xs font-medium border border-slate-200">Switching &amp; Routing</span>
             </div>
           </div>
 
@@ -1229,66 +1428,79 @@
       <!-- 7. VEILLE TECHNOLOGIQUE (GOUVERNEMENT CANADIEN & IA) -->
       <!-- ========================================== -->
       <div id="tab-veille" class="tab-pane space-y-6">
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="editorial-card rounded-3xl overflow-hidden">
           
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
-            <div class="space-y-1">
-              <span class="text-xs font-mono text-brand-600 font-bold uppercase block">VEILLE CYBERSÉCURITÉ &amp; INTELLIGENCE ARTIFICIELLE</span>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          <!-- Editorial Header Image Banner -->
+          <div class="relative h-48 sm:h-56 bg-slate-900">
+            <img
+              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/1200x400/0f172a/ffffff?text=Veille+Cybersecurite+%26+IA';"
+              alt="Cybersécurité et surveillance des réseaux"
+              class="w-full h-full object-cover opacity-55"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent flex flex-col justify-end p-6 sm:p-8">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-md bg-ft-red text-white font-mono text-[11px] font-bold uppercase">
+                  Alerte Cybersécurité • 30 Novembre
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-white font-mono text-[11px]">
+                  IA Offensive &amp; Réseaux Publics
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white max-w-4xl">
                 Intrusion sur les réseaux du gouvernement canadien par des acteurs utilisant des outils assistés par IA
               </h3>
             </div>
-            <span class="text-xs font-mono font-bold text-slate-700 bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200">
-              Annonce officielle du 30 novembre
-            </span>
           </div>
 
-          <!-- Key Context Highlight -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-l-4 border-l-ft-red text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong class="text-slate-900">Fait marquant :</strong> Le gouvernement canadien a annoncé le <strong class="text-slate-900">30 novembre</strong> avoir détecté une activité non autorisée sur ses réseaux informatiques, attribuée à des acteurs malveillants s'appuyant sur des <strong class="text-slate-900">outils assistés par intelligence artificielle (IA)</strong>. Cet incident illustre l'industrialisation rapide des cyberattaques ciblant les administrations publiques et les infrastructures critiques.
-          </div>
-
-          <!-- Key Figures / Stakes -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center space-y-1">
-              <span class="text-xl font-black text-ft-red font-mono">30 Nov.</span>
-              <span class="block text-xs font-semibold text-slate-700">Détection &amp; Alerte officielle</span>
-              <span class="block text-[11px] text-slate-500">Réseaux gouvernementaux canadiens</span>
-            </div>
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center space-y-1">
-              <span class="text-xl font-black text-slate-900 font-mono">IA Offensive</span>
-              <span class="block text-xs font-semibold text-slate-700">Automatisation des attaques</span>
-              <span class="block text-[11px] text-slate-500">Reconnaissance, scripts &amp; leurres</span>
-            </div>
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center space-y-1">
-              <span class="text-xl font-black text-brand-600 font-mono">Zero Trust</span>
-              <span class="block text-xs font-semibold text-slate-700">Défense &amp; Segmentation</span>
-              <span class="block text-[11px] text-slate-500">Détection comportementale (EDR/SIEM)</span>
-            </div>
-          </div>
-
-          <!-- Detailed Technical Analysis -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
-            <div class="space-y-2.5 bg-slate-50 p-5 rounded-2xl border border-slate-200">
-              <h4 class="font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="cpu" class="w-4 h-4 text-ft-red"></i> Comment l'IA renforce les acteurs malveillants
-              </h4>
-              <ul class="space-y-2 text-slate-600 leading-relaxed">
-                <li class="flex items-start gap-2"><span>•</span> <span><strong>Reconnaissance accélérée :</strong> Cartographie automatisée des surfaces d'exposition externes et identification rapide des vulnérabilités non patchées.</span></li>
-                <li class="flex items-start gap-2"><span>•</span> <span><strong>Ingénierie sociale crédible :</strong> Génération par LLM de campagnes d'hameçonnage (spear-phishing) parfaitement rédigées et contextualisées sans fautes linguistiques.</span></li>
-                <li class="flex items-start gap-2"><span>•</span> <span><strong>Adaptation dynamique :</strong> Génération et obfuscation de scripts malveillants permettant de contourner les signatures antivirus traditionnelles.</span></li>
-              </ul>
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Key Context Highlight -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-paper-50 border-l-4 border-l-ft-red text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">Fait marquant :</strong> Le gouvernement canadien a annoncé le <strong class="text-slate-900">30 novembre</strong> avoir détecté une activité non autorisée sur ses réseaux informatiques, attribuée à des acteurs malveillants s'appuyant sur des <strong class="text-slate-900">outils assistés par intelligence artificielle (IA)</strong>. Cet incident illustre l'industrialisation rapide des cyberattaques ciblant les administrations publiques et les infrastructures critiques.
             </div>
 
-            <div class="space-y-2.5 bg-slate-50 p-5 rounded-2xl border border-slate-200">
-              <h4 class="font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> Enseignements &amp; Bonnes pratiques SISR
-              </h4>
-              <ul class="space-y-2 text-slate-600 leading-relaxed">
-                <li class="flex items-start gap-2"><span>•</span> <span><strong>Cloisonnement réseau strict :</strong> Limiter les mouvements latéraux après une compromission initiale grâce à la segmentation VLAN/DMZ et au modèle Zero Trust.</span></li>
-                <li class="flex items-start gap-2"><span>•</span> <span><strong>Supervision active (SOC / SIEM / EDR) :</strong> Détecter les comportements anormaux (exfiltration, élévation de privilèges) plutôt que les seules signatures connues.</span></li>
-                <li class="flex items-start gap-2"><span>•</span> <span><strong>Gestion rigoureuse des identités (IAM &amp; MFA) :</strong> Authentification multifacteur généralisée et revue régulière des habilitations utilisateurs.</span></li>
-              </ul>
+            <!-- Key Figures / Stakes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-paper-50 p-4 rounded-2xl border border-slate-200 text-center space-y-1">
+                <span class="text-xl font-black text-ft-red font-mono">30 Nov.</span>
+                <span class="block text-xs font-semibold text-slate-800">Détection &amp; Alerte officielle</span>
+                <span class="block text-[11px] text-slate-500">Réseaux gouvernementaux canadiens</span>
+              </div>
+              <div class="bg-paper-50 p-4 rounded-2xl border border-slate-200 text-center space-y-1">
+                <span class="text-xl font-black text-slate-900 font-mono">IA Offensive</span>
+                <span class="block text-xs font-semibold text-slate-800">Automatisation des attaques</span>
+                <span class="block text-[11px] text-slate-500">Reconnaissance, scripts &amp; leurres</span>
+              </div>
+              <div class="bg-paper-50 p-4 rounded-2xl border border-slate-200 text-center space-y-1">
+                <span class="text-xl font-black text-brand-600 font-mono">Zero Trust</span>
+                <span class="block text-xs font-semibold text-slate-800">Défense &amp; Segmentation</span>
+                <span class="block text-[11px] text-slate-500">Détection comportementale (EDR/SIEM)</span>
+              </div>
+            </div>
+
+            <!-- Detailed Technical Analysis -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+              <div class="space-y-2.5 bg-paper-50 p-5 rounded-2xl border border-slate-200">
+                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="cpu" class="w-4 h-4 text-ft-red"></i> Comment l'IA renforce les acteurs malveillants
+                </h4>
+                <ul class="space-y-2 text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2"><span>•</span> <span><strong>Reconnaissance accélérée :</strong> Cartographie automatisée des surfaces d'exposition externes et identification rapide des vulnérabilités non patchées.</span></li>
+                  <li class="flex items-start gap-2"><span>•</span> <span><strong>Ingénierie sociale crédible :</strong> Génération par LLM de campagnes d'hameçonnage (spear-phishing) parfaitement rédigées et contextualisées sans fautes linguistiques.</span></li>
+                  <li class="flex items-start gap-2"><span>•</span> <span><strong>Adaptation dynamique :</strong> Génération et obfuscation de scripts malveillants permettant de contourner les signatures antivirus traditionnelles.</span></li>
+                </ul>
+              </div>
+
+              <div class="space-y-2.5 bg-paper-50 p-5 rounded-2xl border border-slate-200">
+                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> Enseignements &amp; Bonnes pratiques SISR
+                </h4>
+                <ul class="space-y-2 text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2"><span>•</span> <span><strong>Cloisonnement réseau strict :</strong> Limiter les mouvements latéraux après une compromission initiale grâce à la segmentation VLAN/DMZ et au modèle Zero Trust.</span></li>
+                  <li class="flex items-start gap-2"><span>•</span> <span><strong>Supervision active (SOC / SIEM / EDR) :</strong> Détecter les comportements anormaux (exfiltration, élévation de privilèges) plutôt que les seules signatures connues.</span></li>
+                  <li class="flex items-start gap-2"><span>•</span> <span><strong>Gestion rigoureuse des identités (IAM &amp; MFA) :</strong> Authentification multifacteur généralisée et revue régulière des habilitations utilisateurs.</span></li>
+                </ul>
+              </div>
             </div>
           </div>
 
@@ -1301,29 +1513,29 @@
       <div id="tab-synthese" class="tab-pane space-y-6">
         
         <!-- Action & Filter Bar (Hidden on Print) -->
-        <div class="no-print bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="no-print editorial-card p-5 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-2">
             <span class="text-xs font-bold text-slate-700 block">Filtrer les lignes par bloc de compétences :</span>
             <div class="flex flex-wrap gap-1.5" id="skill-filter-buttons">
               <button onclick="filterSynthese('all', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition-all">
                 Toutes les réalisations (9)
               </button>
-              <button onclick="filterSynthese('C1', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              <button onclick="filterSynthese('C1', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 transition-all">
                 Gérer le patrimoine
               </button>
-              <button onclick="filterSynthese('C2', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              <button onclick="filterSynthese('C2', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 transition-all">
                 Incidents &amp; demandes
               </button>
-              <button onclick="filterSynthese('C3', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              <button onclick="filterSynthese('C3', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 transition-all">
                 Présence en ligne
               </button>
-              <button onclick="filterSynthese('C4', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              <button onclick="filterSynthese('C4', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 transition-all">
                 Mode projet
               </button>
-              <button onclick="filterSynthese('C5', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              <button onclick="filterSynthese('C5', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 transition-all">
                 Mise à disposition
               </button>
-              <button onclick="filterSynthese('C6', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              <button onclick="filterSynthese('C6', this)" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 transition-all">
                 Développement pro
               </button>
             </div>
@@ -1687,7 +1899,7 @@
       <div id="tab-cv" class="tab-pane space-y-6">
         
         <!-- Action Bar (Hidden on Print) -->
-        <div class="no-print bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="no-print editorial-card p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-0.5">
             <span class="text-xs font-mono font-bold text-brand-600 uppercase block">Curriculum Vitae • Édition 2026</span>
             <p class="text-xs text-slate-600">Version intégrale interactive et optimisée pour l'impression ou l'export PDF.</p>
@@ -1988,7 +2200,7 @@
   <!-- JAVASCRIPT LOGIC (NO AUDIO, CLEAN SMOOTH TRANSITIONS) -->
   <script>
     const TABS = [
-      { id: 'accueil', title: 'Accueil', desc: 'Présentation générale, coordonnées et missions en apprentissage chez France Télévisions.' },
+      { id: 'accueil', title: 'Accueil', desc: 'Mon parcours en alternance chez France Télévisions et mes réalisations en administration systèmes et réseaux.' },
       { id: 'experience', title: 'Expérience', desc: 'Parcours professionnel et responsabilités en support informatique et relation client.' },
       { id: 'entreprise', title: 'Entreprise', desc: 'Découverte de France Télévisions, de la Direction MOA SIG et de mon environnement applicatif.' },
       { id: 'ecole', title: 'École', desc: 'Formation BTS SIO option SISR à H3 Hitema Paris et cursus académique suivi.' },
@@ -2016,7 +2228,7 @@
         btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
           isActive
             ? 'bg-slate-900 text-white shadow-sm'
-            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            : 'text-slate-600 hover:text-slate-900 hover:bg-paper-100'
         }`;
         btn.textContent = tab.title;
         container.appendChild(btn);
@@ -2025,7 +2237,7 @@
         const mBtn = document.createElement('button');
         mBtn.onclick = () => { switchTab(tab.id); toggleMobileMenu(); };
         mBtn.className = `w-full text-left px-3.5 py-2.5 text-xs font-bold rounded-xl flex items-center justify-between transition-colors ${
-          isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+          isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-paper-100'
         }`;
         mBtn.innerHTML = `<span>${tab.title}</span><i data-lucide="chevron-right" class="w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}"></i>`;
         mobileContainer.appendChild(mBtn);
@@ -2079,7 +2291,7 @@
     function switchTool(toolId) {
       document.querySelectorAll('.tool-panel').forEach(panel => panel.classList.add('hidden'));
       document.querySelectorAll('.tool-btn').forEach(btn => {
-        btn.className = 'tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all';
+        btn.className = 'tool-btn px-4 py-2 rounded-xl text-xs font-semibold bg-paper-100 text-slate-700 hover:bg-paper-200 flex items-center gap-2 transition-all';
       });
 
       const activePanel = document.getElementById('tool-panel-' + toolId);
@@ -2097,11 +2309,11 @@
 
       buttons.forEach(btn => {
         btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
-        btn.classList.add('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-paper-100', 'text-slate-700');
       });
 
       if (btnElement) {
-        btnElement.classList.remove('bg-slate-100', 'text-slate-700');
+        btnElement.classList.remove('bg-paper-100', 'text-slate-700');
         btnElement.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
       }
 
